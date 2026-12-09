@@ -158,6 +158,63 @@ main{padding:24px 16px 96px}.panel{top:0;right:0;bottom:0;width:100%;border-radi
 .mob-hide{display:none}.srch{flex:1 1 100%}
 .stack thead{display:none}.stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--sub);font-size:12.5px}.stack td:empty{display:none}.stack td.first{padding-left:0}.stack td.first::before{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== offerte ===== */
+.wsteps{display:flex;gap:6px;overflow-x:auto;margin-bottom:30px;padding-bottom:2px}
+.wsteps button{flex:1;min-width:118px;display:flex;align-items:center;gap:9px;border:0;background:none;border-top:2px solid var(--line);padding:12px 2px 0;font:inherit;font-size:13.5px;color:var(--sub);cursor:pointer;text-align:left;transition:color .2s,border-color .3s}
+.wsteps button span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;background:var(--hov);color:var(--mut);flex:none;transition:background .3s,color .3s}
+.wsteps button.done{color:var(--mut);border-color:var(--ink)}.wsteps button.done span{background:var(--ink);color:var(--bg)}
+.wsteps button.cur{color:var(--ink);font-weight:500;border-color:var(--ink)}.wsteps button.cur span{background:var(--ink);color:var(--bg)}
+.wbody{min-height:300px}.enter .wbody{animation:rise .45s var(--ease) both}
+.wnav{display:flex;gap:10px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+.goals{display:flex;flex-wrap:wrap;gap:8px}
+.goals button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:9px 15px;font:inherit;font-size:14px;color:var(--mut);cursor:pointer;transition:all .2s var(--ease)}
+.goals button:hover{border-color:var(--ink);color:var(--ink)}.goals button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.goals button:active{transform:scale(.96)}
+.otab input,.otab select{height:34px}.otab td{vertical-align:middle}
+.inl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.inl select{flex:1;min-width:220px}
+.ototal{max-width:360px;margin:22px 0 0 auto;font-size:14px}.ototal>div{display:flex;justify-content:space-between;padding:6px 0;color:var(--mut)}
+.ototal .big{color:var(--ink);font-size:18px;font-weight:600;border-top:1px solid var(--ink);margin-top:6px;padding-top:12px}
+.tabs button small{display:block;margin:2px 0 0;font-size:12px}
+.docwrap{background:var(--hov);border-radius:12px;padding:20px;overflow:hidden}
+.doc{width:794px;margin:0 auto;transform-origin:top left}
+.pg{width:794px;min-height:1123px;background:#fff;color:#111;padding:68px 72px 80px;position:relative;margin:0 auto 20px;box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:13.5px;line-height:1.6;break-after:page;page-break-after:always;overflow:hidden}
+.pg:last-child{margin-bottom:0}
+.ph2{display:flex;align-items:center;gap:10px;font-size:12px;color:#666;margin-bottom:56px}
+.ph2 .crest,.cvc{display:grid;place-items:center;color:#fff;font-weight:600;border-radius:8px}
+.ph2 .crest{width:26px;height:26px;font-size:10px}
+.pf{position:absolute;left:72px;right:72px;bottom:36px;display:flex;justify-content:space-between;font-size:10.5px;color:#999;border-top:1px solid #eee;padding-top:10px}
+.cov{display:flex;flex-direction:column;background:#0d0d0d;color:#fff}
+.cvc{width:58px;height:58px;font-size:20px;border-radius:14px}
+.cvk{margin-top:auto;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#aaa}
+.cvt{font-size:56px;line-height:1.02;letter-spacing:-2px;font-weight:600;margin:18px 0 0}.cvt span{color:#888;font-weight:400;font-size:30px;letter-spacing:-.5px}
+.cvf{display:flex;justify-content:space-between;margin-top:110px;padding-top:18px;border-top:1px solid #333;font-size:12.5px;color:#ccc}
+.cvf small,.lt2 small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:4px}
+.lt2{display:flex;justify-content:space-between;gap:30px;margin-bottom:46px}
+.dsub{font-size:19px;font-weight:600;letter-spacing:-.3px;margin:0 0 20px}
+.dtx{color:#333}.dsign{margin-top:44px;color:#333}
+.dk{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#888;margin-bottom:8px}
+.dh{font-size:32px;font-weight:600;letter-spacing:-1px;line-height:1.1;margin:0 0 30px}
+.dstats{display:grid;grid-template-columns:1fr 1fr;gap:28px 30px}.dstats b{display:block;font-size:34px;font-weight:600;letter-spacing:-1px;line-height:1.1}.dstats span{color:#666;font-size:13px}
+.dgoals{margin:0;padding:0;list-style:none}.dgoals li{padding:9px 0;border-bottom:1px solid #eee}
+.dcmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:14px}
+.dcmp>div{border:1px solid #e5e5e5;border-radius:10px;padding:16px}.dcmp small{display:block;color:#888;font-size:11px;text-transform:uppercase;letter-spacing:.1em}.dcmp b{display:block;font-size:15px;margin:4px 0 10px}.dcmp span{display:block;font-size:22px;font-weight:600;letter-spacing:-.5px}.dcmp em{font-style:normal;color:#888;font-size:12px}
+.dt{width:100%;border-collapse:collapse;font-size:13px}.dt th{text-align:left;font-weight:500;color:#888;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:0 0 8px;border-bottom:1px solid #111}
+.dt td{padding:10px 0;border-bottom:1px solid #eee;vertical-align:top}.dt td small{display:block;color:#888;font-size:11.5px}.dt .r{text-align:right}.dt th+th,.dt td+td{padding-left:12px}
+.dt tr.tt td{border-bottom:0;border-top:1px solid #111}
+.dtot{width:330px;margin:22px 0 0 auto}.dtot>div{display:flex;justify-content:space-between;padding:5px 0;color:#555}
+.dtot .b{color:#111;font-weight:600;font-size:16px;border-top:1px solid #111;border-bottom:1px solid #111;padding:10px 0;margin:6px 0}
+.dsig2{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:80px;font-size:12px;color:#666}.dsig2 span{display:block;border-bottom:1px solid #111;height:44px;margin-bottom:8px}
+#printroot{display:none}
+@media print{
+ @page{size:A4;margin:0}
+ body.printing>*:not(#printroot){display:none!important}
+ body.printing #printroot{display:block}
+ body.printing .pg{margin:0;box-shadow:none;width:210mm;min-height:297mm}
+ body.printing{background:#fff}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(max-width:600px){.docwrap{padding:10px}.wsteps button{min-width:96px;font-size:12.5px}.ototal{max-width:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -303,7 +360,7 @@ function todos(){const L=[],m=metrics();
  return L.sort((a,b)=>a.d<b.d?-1:1)}
 
 // ===== stato vista =====
-const VIEWS=[['home','Home','home'],['pipeline','Pipeline','pipe'],['aziende','Aziende','comp'],['contatti','Contatti','users'],['contratti','Contratti','file'],['inventario','Spazi','box'],['attivita','Attività','task']];
+const VIEWS=[['home','Home','home'],['pipeline','Pipeline','pipe'],['offerte','Offerte','send'],['ricerca','Ricerca sponsor','search'],['aziende','Aziende','comp'],['contatti','Contatti','users'],['contratti','Contratti','file'],['inventario','Spazi','box'],['attivita','Attività','task']];
 let view='home',st={};
 const S=k=>st[view+k];const setS=(k,v)=>{st[view+k]=v};
 function applyClub(){document.documentElement.style.setProperty('--acc',db.club.color);$('#mclub').textContent=db.club.name}
@@ -315,7 +372,7 @@ function side(){const late=todos().filter(t=>days(t.d)<=0).length;
  <div class="me">${av(db.club.user,'p')}<div><b>${esc(db.club.user)}</b><small>Area commerciale</small></div></div>`;
  const tb=[['home','Home','home'],['pipeline','Pipeline','pipe'],['aziende','Aziende','comp'],['contratti','Contratti','file']];
  $('#tabbar').innerHTML=tb.map(([k,l,i])=>`<button class="${k===view?'on':''}" data-v="${k}">${ic(i)}${l}</button>`).join('')+`<button data-menu>${ic('more')}Altro</button>`}
-function go(v){view=[...VIEWS.map(x=>x[0]),'impostazioni'].includes(v)?v:'home';closeAll();render(true);window.scrollTo(0,0);try{if(location.hash.slice(1)!==view)history.replaceState(null,'','#'+view)}catch(e){}}
+function go(v){if(typeof OW!=='undefined')OW=null;view=[...VIEWS.map(x=>x[0]),'impostazioni'].includes(v)?v:'home';closeAll();render(true);window.scrollTo(0,0);try{if(location.hash.slice(1)!==view)history.replaceState(null,'','#'+view)}catch(e){}}
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let animNow=false;
 function render(anim){side();const m=$('#main');m.classList.remove('enter');m.innerHTML=V[view]();animNow=!!anim&&!RM();
@@ -470,7 +527,7 @@ function openCompany(id,tab='info'){const c=db.companies.find(x=>x.id===id);if(!
   people:()=>`<div class="sect"><h3>&nbsp;<button class="btn sm" data-new="contact" data-co="${id}">${ic('plus')}Contatto</button></h3>${lst(K.map(k=>`<div class="click" data-k="${k.id}">${av(k.name,'p')}<div class="tx"><b>${esc(k.name)}</b><small>${esc(k.role)} · ${esc(k.email)} · ${esc(k.phone)}</small></div>${chip(k.decision,k.decision==='Decisore'?'b':'')}</div>`),'Nessun contatto')}</div>`,
   deals:()=>`<div class="sect"><h3>&nbsp;<button class="btn sm" data-new="deal" data-co="${id}">${ic('plus')}Opportunità</button></h3>${lst(D.map(d=>`<div class="click" data-deal="${d.id}"><div class="tx"><b>${esc(d.title)}</b><small>${esc(d.type)} · chiusura ${fd(d.close)}</small></div>${chip(d.stage,STC[d.stage])}<b class="nw">${eur(d.value)}</b></div>`),'Nessuna opportunità')}</div>`,
   ctr:()=>`<div class="sect"><h3>&nbsp;<button class="btn sm" data-new="contract" data-co="${id}">${ic('plus')}Contratto</button></h3>${lst(T.map(t=>`<div class="click" data-ct="${t.id}"><div class="tx"><b>${esc(t.title)}</b><small>${fd(t.start)} → ${fd(t.end)}</small></div>${chip(cStatus(t),SC[cStatus(t)])}<b class="nw">${eur(t.cash+t.vik)}</b></div>`),'Nessun contratto')}</div>`};
- return phd(av(c.name,'lg'),esc(c.name),`${esc(c.sector)} · ${esc(c.city)}`,`<button class="btn" data-edit="company:${id}">${ic('edit')}<span class="mob-hide">Modifica</span></button>`,[['info','Panoramica'],['people','Contatti',K.length],['deals','Opportunità',D.length],['ctr','Contratti',T.length]])+`<div class="pbd">${body[ptab]()}</div>`})}
+ return phd(av(c.name,'lg'),esc(c.name),`${esc(c.sector)} · ${esc(c.city)}`,`<button class="btn" data-ofnew="${id}">${ic('send')}<span class="mob-hide">Offerta</span></button><button class="btn" data-edit="company:${id}">${ic('edit')}<span class="mob-hide">Modifica</span></button>`,[['info','Panoramica'],['people','Contatti',K.length],['deals','Opportunità',D.length],['ctr','Contratti',T.length]])+`<div class="pbd">${body[ptab]()}</div>`})}
 function openDeal(id){const d=db.deals.find(x=>x.id===id);if(!d)return;bindPanel=null;openPanel(()=>{const k=ctc(d.contactId),lv=sum(d.assets,x=>as(x.a).price*x.q),si=STAGES.indexOf(d.stage);
  return phd(av(co(d.companyId).name,'lg'),esc(d.title),`<a href="#" data-co="${d.companyId}">${esc(co(d.companyId).name)}</a> · ${esc(d.type)}`,`<button class="btn" data-edit="deal:${id}">${ic('edit')}<span class="mob-hide">Modifica</span></button>`)+
  `<div class="pbd"><div class="steps">${STAGES.slice(0,4).map((s,i)=>`<button data-stage-set="${id}:${s}" data-l="${s}" aria-label="${s}" class="${i<si&&si<4?'done':''} ${s===d.stage?'cur':''} ${si===4?'done':''}">${s}</button>`).join('')}</div>
@@ -551,7 +608,7 @@ function confirmBox(t,m,ok,fn,kind='pri'){$('#modal').classList.remove('cmd');$(
 
 // ===== RICERCA RAPIDA =====
 function openCmd(){const items=()=>{const q=$('#cq').value.toLowerCase().trim();const r=[];
-  const acts=[['Nuova opportunità',()=>openForm('deal'),'plus'],['Nuova azienda',()=>openForm('company'),'plus'],['Nuovo contatto',()=>openForm('contact'),'plus'],['Nuovo contratto',()=>openForm('contract'),'plus'],['Nuova attività',()=>openForm('act'),'plus'],...VIEWS.map(([k,l,i])=>['Vai a '+l,()=>go(k),i])];
+  const acts=[['Nuova offerta',()=>startOffer(''),'send'],['Nuova opportunità',()=>openForm('deal'),'plus'],['Nuova azienda',()=>openForm('company'),'plus'],['Nuovo contatto',()=>openForm('contact'),'plus'],['Nuovo contratto',()=>openForm('contract'),'plus'],['Nuova attività',()=>openForm('act'),'plus'],...VIEWS.map(([k,l,i])=>['Vai a '+l,()=>go(k),i])];
   acts.filter(a=>!q||a[0].toLowerCase().includes(q)).slice(0,q?4:6).forEach(a=>r.push({g:'Azioni',l:a[0],f:a[1],i:a[2]}));
   if(q){db.companies.filter(c=>c.name.toLowerCase().includes(q)).slice(0,5).forEach(c=>r.push({g:'Aziende',l:c.name,s:c.status,f:()=>openCompany(c.id),av:c.name}));
    db.contacts.filter(k=>k.name.toLowerCase().includes(q)).slice(0,5).forEach(k=>r.push({g:'Contatti',l:k.name,s:co(k.companyId).name,f:()=>openForm('contact',k.id),av:k.name,p:1}));
@@ -603,8 +660,233 @@ document.addEventListener('input',e=>{if(e.target.id==='q'){setS('q',e.target.va
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd();return}
  if(e.key==='Escape'){if($('#modal').classList.contains('on')){$('#modal').classList.remove('on','cmd');if(!$('#panel').classList.contains('on'))$('#scrim').classList.remove('on')}else closeAll()}
  if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();openCmd()}});
+// ===== RICERCA SPONSOR =====
+const SECT_W={'Food & beverage':25,'Automotive':25,'Banche e assicurazioni':22,'GDO':22,'Energia':20,'Telecomunicazioni':20,'Abbigliamento':18,'Hospitality':15,'Edilizia':15,'Sanità':14,'Logistica':12,'Servizi professionali':10};
+const SIZES=['<2M','2-10M','10-50M','>50M'],SIZE_W={'<2M':8,'2-10M':14,'10-50M':20,'>50M':25},SIZE_L={'<2M':'Piccola','2-10M':'Media','10-50M':'Grande','>50M':'Molto grande'};
+const SIGNALS=['Nuova sede in zona','Lancio di un nuovo prodotto','Cerca personale marketing','Sponsor di altri sport','Anniversario aziendale','Espansione regionale','Campagna pubblicitaria locale','Nuovo direttore marketing'];
+const ANGLE={'Food & beverage':['Fornitore ufficiale','Fornitura per l’hospitality e degustazioni nei matchday, logo su bicchieri e cartellone.'],'Automotive':['Premium partner','Auto per lo staff, test drive day allo stadio e LED bordocampo.'],'Banche e assicurazioni':['Main sponsor','Naming del settore giovanile, conto dedicato ai tifosi e backdrop interviste.'],'Energia':['Premium partner','Stadio sostenibile: campagna di risparmio energetico con i tifosi e LED.'],'GDO':['Official partner','Matchday dedicati con promozioni nei punti vendita e sui social.'],'Telecomunicazioni':['Official partner','Partner digitale: app, newsletter e contenuti social sponsorizzati.'],'Abbigliamento':['Fornitore ufficiale','Abbigliamento dello staff in cambio merce, con visibilità in negozio.'],'Hospitality':['Fornitore ufficiale','Hotel o ristorante ufficiale in cambio merce per ritiri e ospiti.'],'Edilizia':['Business club','Business club per incontrare clienti e cartellone fisso in tribuna.'],'Sanità':['Local partner','Partner salute del settore giovanile: screening e giornate dedicate.'],'Logistica':['Fornitore ufficiale','Trasferte della squadra in cambio merce più visibilità LED.'],'Servizi professionali':['Business club','Posti nel Business Club per fare rete con gli altri partner.']};
+const PKG_BY_SIZE={'>50M':['Premium partner',90000],'10-50M':['Official partner',45000],'2-10M':['Business club',15000],'<2M':['Local partner',6000]};
+function seedProspects(){
+ const N=['Molino Bertoni','Cantine Valrossa','Autofficine Lario','Elettra Impianti','Salumificio Ferrari','Fibra Veloce','Costruzioni Sangalli','Hotel Monteverde','Studio Commercialisti Riva','Clinica San Luca','Trasporti Brambilla','Calzaturificio Orsi','Panificio Del Borgo','Concessionaria Motorsport','Assicurazioni Duomo','Market Sole','Gelateria Polare','Ceramiche Alpina','Solare Futuro','Ottica Visione','Centro Fisioterapia Moto','Pneumatici Rota','Torrefazione Neri','Agenzia Viaggi Orizzonte','Mobilificio Lombardo','Lattoneria Pozzi','Farmacia del Corso','Software Nexa','Birrificio del Monte','Vivai Verdi'];
+ const sec=['Food & beverage','Food & beverage','Automotive','Energia','Food & beverage','Telecomunicazioni','Edilizia','Hospitality','Servizi professionali','Sanità','Logistica','Abbigliamento','Food & beverage','Automotive','Banche e assicurazioni','GDO','Food & beverage','Edilizia','Energia','Servizi professionali','Sanità','Automotive','Food & beverage','Hospitality','Edilizia','Edilizia','Sanità','Telecomunicazioni','Food & beverage','GDO'];
+ const cities=[['Città',3],['Borgo San Pietro',12],['Valle Alta',22],['Lago Verde',35],['Monte Chiaro',48],['Pianura',65],['Milano',95]];
+ return N.map((n,i)=>{const c=cities[(i*5+2)%cities.length],sz=SIZES[(i*7+i%3)%4];
+  return {id:'p'+i,name:n,sector:sec[i],city:c[0],km:c[1]+(i%4),size:sz,signals:i%5===4?[]:[SIGNALS[i%8],...(i%3===0?[SIGNALS[(i+3)%8]]:[])],web:n.toLowerCase().replace(/[^a-z]/g,'')+'.it',src:'Esempio'}})}
+function pScore(p){const b={sett:SECT_W[p.sector]||10,dist:p.km<=15?25:p.km<=40?18:p.km<=80?10:4,dim:SIZE_W[p.size]||10,seg:Math.min(25,(p.signals||[]).length*12)};b.tot=Math.min(100,b.sett+b.dist+b.dim+b.seg);return b}
+const inCrm=p=>db.companies.some(c=>c.name.toLowerCase()===p.name.toLowerCase());
+const whoFor=p=>p.size==='>50M'||p.size==='10-50M'?'Direttore marketing o brand manager':'Titolare o amministratore';
+V.ricerca=()=>{const sec=S('sec'),km=S('km'),sz=S('sz'),hide=S('hide')!=='all';
+ const L=db.prospects.filter(p=>(!sec||p.sector===sec)&&(!km||p.km<=+km)&&(!sz||p.size===sz)&&(!hide||!inCrm(p))&&match(p.name,p.city,p.sector)).map(p=>({p,s:pScore(p)})).sort((a,b)=>b.s.tot-a.s.tot);
+ const hot=L.filter(x=>x.s.tot>=70).length;
+ return head('Ricerca sponsor',`${L.length} aziende · ${hot} molto affini al club`,`<button class="btn" data-rimp>${ic('plus')}Importa lista</button>`)+
+ `<div class="bar">${srch('Cerca azienda o città…')}${seg('hide',[['','Da contattare'],['all','Tutte']])}${pick('sec',SECTORS,'Tutti i settori')}
+ <select data-flt="km" aria-label="Distanza"><option value="">Qualsiasi distanza</option>${[15,40,80].map(k=>`<option value="${k}" ${String(S('km'))===String(k)?'selected':''}>Entro ${k} km</option>`).join('')}</select>
+ <select data-flt="sz" aria-label="Dimensione"><option value="">Ogni dimensione</option>${SIZES.map(z=>`<option value="${z}" ${S('sz')===z?'selected':''}>${SIZE_L[z]}</option>`).join('')}</select></div>
+ <div class="tw"><table class="stack"><thead><tr><th>Azienda</th><th>Settore</th><th>Dimensione</th><th>Segnali</th><th>Affinità</th><th></th></tr></thead><tbody>
+ ${L.map(({p,s})=>`<tr data-pr="${p.id}"><td class="first"><div class="who"><div><b>${esc(p.name)}</b><small>${esc(p.city)} · ${p.km} km</small></div></div></td><td>${esc(p.sector)}</td><td>${SIZE_L[p.size]||'—'}</td><td class="muted">${esc((p.signals||[])[0]||'—')}${(p.signals||[]).length>1?' +'+(p.signals.length-1):''}</td>
+ <td><div class="mini"><div class="tr"><i style="width:${s.tot}%;background:${s.tot>=70?'var(--ink)':'var(--sub)'}"></i></div><small>${s.tot}</small></div></td>
+ <td class="r">${inCrm(p)?'<span class="muted">Nel CRM</span>':`<button class="btn sm" data-radd="${p.id}">Aggiungi</button>`}</td></tr>`).join('')}</tbody></table>${L.length?'':'<div class="empty">Nessuna azienda con questi filtri.</div>'}</div>
+ <p class="muted" style="font-size:12.5px;margin-top:14px">Elenco di esempio. Importa le tue liste (Camera di Commercio, LinkedIn, fiere, sponsor di altri sport) con “Importa lista”. L’affinità somma settore, distanza, dimensione e segnali recenti.</p>`};
+function addProspect(id,quiet){const p=db.prospects.find(x=>x.id===id);if(!p)return '';const ex=db.companies.find(c=>c.name.toLowerCase()===p.name.toLowerCase());if(ex)return ex.id;
+ const [pkg,val]=PKG_BY_SIZE[p.size]||['Business club',15000],ang=ANGLE[p.sector]||[pkg,''];
+ const c={id:uid('c'),name:p.name,sector:p.sector,city:p.city,status:'Prospect',tier:'',web:p.web||'',owner:db.club.user,notes:`Da ricerca sponsor. ${(p.signals||[]).join(', ')}${ang[1]?'. Idea: '+ang[1]:''}`};
+ const d={id:uid('d'),companyId:c.id,contactId:'',title:`${ang[0]} ${SEASON}`,type:ang[0]==='Fornitore ufficiale'?'Cambio merce':'Sponsorship',stage:'Lead',value:val,prob:PROB.Lead,close:add(45),owner:db.club.user,assets:[],notes:ang[1],created:iso(TODAY)};
+ const a={id:uid('v'),companyId:c.id,type:'Chiamata',subject:`Primo contatto: cercare ${whoFor(p).toLowerCase()}`,due:add(1),done:false,owner:db.club.user};
+ db.companies.push(c);db.deals.push(d);db.acts.push(a);save();
+ if(!quiet){refresh();toast(`${p.name} aggiunta: lead in pipeline e chiamata domani`,()=>{db.companies=db.companies.filter(x=>x!==c);db.deals=db.deals.filter(x=>x!==d);db.acts=db.acts.filter(x=>x!==a);save();refresh()})}
+ return c.id}
+function openProspect(id){const p=db.prospects.find(x=>x.id===id);if(!p)return;bindPanel=null;openPanel(()=>{const s=pScore(p),[pkg,val]=PKG_BY_SIZE[p.size]||['Business club',15000],ang=ANGLE[p.sector]||[pkg,''],q=encodeURIComponent;
+ const bar=(l,v,m)=>`<div class="hb"><span>${l}</span><div class="tr"><i style="width:${v/m*100}%;background:var(--ink)"></i></div><b>${v}/${m}</b></div>`;
+ return phd(av(p.name,'lg'),esc(p.name),`${esc(p.sector)} · ${esc(p.city)} · ${p.km} km`,inCrm(p)?'':`<button class="btn" data-radd="${p.id}">Aggiungi al CRM</button>`)+
+ `<div class="pbd"><div class="sect"><h3>Affinità con il club</h3><div style="font-size:44px;font-weight:600;letter-spacing:-1.5px;line-height:1;margin:6px 0 10px">${s.tot}<span class="muted" style="font-size:16px;font-weight:400;letter-spacing:0"> / 100</span></div>
+ ${bar('Settore',s.sett,25)}${bar('Distanza',s.dist,25)}${bar('Dimensione',s.dim,25)}${bar('Segnali',s.seg,25)}</div>
+ <div class="sect"><h3>Segnali recenti</h3>${lst((p.signals||[]).map(x=>`<div><div class="tx">${esc(x)}</div></div>`),'Nessun segnale registrato')}</div>
+ <div class="sect"><h3>Proposta consigliata</h3>${facts([['Pacchetto',esc(ang[0])],['Valore indicativo',eur(val)+' / stagione'],['Chi cercare',esc(whoFor(p))]])}<p style="margin:-10px 0 0">${esc(ang[1])}</p></div>
+ <div class="sect"><h3>Trova il contatto giusto</h3><div class="acts"><a class="btn" href="https://www.linkedin.com/search/results/people/?keywords=${q(p.name+' marketing')}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://www.google.com/search?q=${q(p.name+' '+p.city)}" target="_blank" rel="noopener">Google</a>${p.web?`<a class="btn" href="https://${esc(p.web)}" target="_blank" rel="noopener">Sito web</a>`:''}</div></div>
+ <div class="acts" style="margin-top:8px"><button class="btn pri" data-rnew="${p.id}">${ic('send')}Prepara un’offerta</button></div></div>`})}
+function openImport(){$('#modal').classList.remove('cmd');$('#modal').innerHTML=`<div class="mh"><h2 style="font-size:17px">Importa una lista di aziende</h2><button class="btn ghost ic" data-mclose aria-label="Chiudi">${ic('x')}</button></div>
+ <div class="mb"><p class="muted" style="margin-top:0">Una riga per azienda, campi separati da punto e virgola o tabulazione (si può incollare da Excel):<br><b>Azienda; Settore; Città; Km; Dimensione; Segnale</b>. Basta il nome, il resto è facoltativo. Dimensione: &lt;2M, 2-10M, 10-50M, &gt;50M.</p>
+ <textarea id="impl" style="min-height:160px" placeholder="Rossi Serramenti; Edilizia; Borgo San Pietro; 12; 2-10M; Nuovo showroom"></textarea></div>
+ <div class="mf"><button class="btn" data-mclose>Annulla</button><button class="btn pri" id="doimpl">Importa</button></div>`;
+ $('#modal').classList.add('on');$('#scrim').classList.add('on');setTimeout(()=>$('#impl').focus(),60);
+ $('#doimpl').onclick=()=>{let n=0;$('#impl').value.split(/\n+/).map(l=>l.split(/;|\t/).map(x=>x.trim())).filter(r=>r[0]).forEach(r=>{if(db.prospects.some(p=>p.name.toLowerCase()===r[0].toLowerCase()))return;
+  db.prospects.push({id:uid('p'),name:r[0],sector:SECTORS.find(s=>s.toLowerCase()===(r[1]||'').toLowerCase())||'Servizi professionali',city:r[2]||'—',km:+r[3]||30,size:SIZES.find(z=>z===(r[4]||'').replace(/\s/g,''))||'2-10M',signals:r[5]?[r[5]]:[],web:'',src:'Importato'});n++});
+  save();$('#modal').classList.remove('on');$('#scrim').classList.remove('on');render();toast(n?`${n} aziende importate`:'Nessuna azienda nuova')}}
+
+// ===== GENERATORE OFFERTE =====
+const GOALS=[['stadio','Visibilità allo stadio',['Stadio','Maglia']],['media','TV e media',['Media','Maglia']],['digital','Digital e social',['Digital']],['hosp','Ospitare clienti',['Hospitality']],['b2b','Fare rete B2B',['Hospitality']],['csr','Territorio e giovani',['Naming','Eventi']],['launch','Lanciare un prodotto',['Eventi','Digital']],['merce','Pagare in parte in merce',['Partnership']]];
+const PAYS=['Unica soluzione alla firma','2 rate: alla firma e a 4 mesi','3 rate: alla firma, a 4 e a 8 mesi','Rate mensili per 9 mesi'];
+const OF_ST={Bozza:'',Inviata:'b',Accettata:'g',Rifiutata:'r'};
+const OSTEPS=['Sponsor','Obiettivi','Proposte','Condizioni','Anteprima'];
+const addTo=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return iso(d)};
+const dSteps=d=>String(d||'').split(/[+;\s]+/).map(x=>parseFloat(String(x).replace(',','.'))).filter(x=>x>0).map(x=>Math.min(100,x));
+const mul=a=>a.reduce((m,x)=>m*(1-x/100),1);
+const longD=s=>P(s).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+const letter=i=>String.fromCharCode(65+i);
+let OW=null;
+function newOffer(cid){const n=(db.offers||[]).length+1;
+ return {id:uid('o'),num:`${ini(db.club.name)}-${SY}-${String(n).padStart(3,'0')}`,date:iso(TODAY),status:'Bozza',companyId:cid||'',contactId:(db.contacts.find(k=>k.companyId===cid)||{}).id||'',owner:db.club.user,
+  subject:`Proposta di partnership ${SEASON}`,intro:'',goals:['stadio','hosp'],budget:40000,seasons:1,inc:3,pkgs:[],disc:['','',''],validity:30,pay:PAYS[1],notes:'',
+  excl:'IVA esclusa\nProduzione dei materiali grafici a carico dello sponsor\nBiglietti non inclusi, salvo dove indicato',dealId:'',chosen:null}}
+function pkCalc(o,p){const g=mul((o.disc||[]).map(Number).filter(x=>x>0));
+ const rows=(p.items||[]).map(it=>{const fr=it.a==='free',a=fr?null:as(it.a),unit=it.price!==''&&it.price!=null?+it.price:(a?a.price:0),q=+it.q||0,list=unit*q;return {...it,name:fr?(it.desc||'Voce libera'):a.name,cat:fr?'Su misura':a.cat,unit,q,list,tot:list*g*mul(dSteps(it.disc))}});
+ const list=sum(rows,r=>r.list),base=sum(rows,r=>r.tot);let net=base;const n=p.net||{};
+ if(+n.manual>0)net=+n.manual;else if(n.round){const st={hundreds:100,thousands:1000}[n.round];if(st)net=Math.floor(base/st)*st}
+ const vik=Math.min(net,+p.vik||0),years=[...Array(Math.max(1,+o.seasons||1))].map((_,y)=>net*Math.pow(1+(+o.inc||0)/100,y));
+ return {rows,list,base,net,vik,cash:net-vik,years,total:sum(years,x=>x)}}
+const ofTotal=o=>o.pkgs.length?pkCalc(o,o.pkgs[o.chosen??0]||o.pkgs[0]).net:0;
+function genPkgs(o){const cats=[...new Set(o.goals.flatMap(g=>(GOALS.find(x=>x[0]===g)||[0,0,[]])[2]))];if(!cats.length)cats.push('Stadio','Hospitality');
+ const cand=db.assets.filter(a=>cats.includes(a.cat)).map(a=>({a,free:inv(a).free})).filter(x=>x.free>0).sort((x,y)=>cats.indexOf(x.a.cat)-cats.indexOf(y.a.cat)||y.a.price-x.a.price);
+ const build=T=>{let rem=T;const items=[];
+  cand.forEach(({a,free})=>{if(a.price>rem*1.1)return;const share=T/Math.max(1,cand.length);const q=Math.max(1,Math.min(free,Math.floor(share/a.price),Math.floor(rem/a.price)||1));items.push({a:a.id,q,price:'',disc:''});rem-=a.price*q});
+  let guard=0;while(rem>0&&guard++<80){const it=items.slice().sort((x,y)=>as(x.a).price-as(y.a).price).find(it=>{const c=cand.find(c=>c.a.id===it.a);return c&&it.q<c.free&&as(it.a).price<=rem*1.05});if(!it)break;it.q++;rem-=as(it.a).price}
+  return items};
+ const B=+o.budget||30000;
+ return [['Gold',1.35],['Silver',1],['Bronze',.65]].map(([n,f])=>({id:uid('k'),name:'Proposta '+n,items:build(B*f),vik:o.goals.includes('merce')?Math.round(B*f*.3/500)*500:0,net:null})).filter(p=>p.items.length)}
+function defIntro(o){const k=ctc(o.contactId),g=o.goals.map(x=>(GOALS.find(y=>y[0]===x)||[])[1]).filter(Boolean).map(x=>x.toLowerCase());
+ return `${k?'Gentile '+k.name.split(' ')[0]:'Gentile cliente'},\n\ngrazie per il tempo che ci ha dedicato. Le inviamo la nostra proposta di partnership con ${db.club.name} per la stagione ${SEASON}.\n\nAbbiamo preparato ${o.pkgs.length>1?o.pkgs.length+' soluzioni alternative':'una soluzione'} pensat${o.pkgs.length>1?'e':'a'} sui vostri obiettivi${g.length?': '+g.join(', '):''}. Ogni proposta può essere adattata insieme.\n\nRestiamo a disposizione per un incontro allo stadio.`}
+function startOffer(cid){ensureExtras();const o=newOffer(cid);db.offers.push(o);save();go('offerte');OW=o;st.ofstep=cid?1:0;st.ofpk=0;render(true)}
+function openOffer(id){go('offerte');OW=db.offers.find(o=>o.id===id)||null;if(!OW)return;st.ofstep=OW.status==='Bozza'?(OW.pkgs.length?2:0):4;st.ofpk=0;render(true)}
+V.offerte=()=>OW?wiz():reg();
+function reg(){const f=S('st')||'';const L=db.offers.filter(o=>(!f||o.status===f)&&match(o.num,co(o.companyId).name)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0),n=s=>db.offers.filter(o=>o.status===s).length;
+ const sent=db.offers.filter(o=>o.status!=='Bozza'),acc=db.offers.filter(o=>o.status==='Accettata'),wait=db.offers.filter(o=>o.status==='Inviata');
+ return head('Offerte','Prepara proposte di sponsorizzazione in cinque passi e segui le risposte',`<button class="btn pri" data-ofnew>${ic('plus')}Nuova offerta</button>`)+
+ `<div class="kpis k3">${kpi('','Offerte inviate',sent.length,eurK(sum(sent,ofTotal))+' proposti')}${kpi('','In attesa di risposta',wait.length,eurK(sum(wait,ofTotal))+' in gioco')}${kpi('','Accettate',sent.length?Math.round(acc.length/sent.length*100)+'%':'—',eurK(sum(acc,ofTotal))+' firmati')}</div>
+ <div class="bar">${srch('Cerca offerta o sponsor…')}${seg('st',[['','Tutte',db.offers.length],['Bozza','Bozze',n('Bozza')],['Inviata','Inviate',n('Inviata')],['Accettata','Accettate',n('Accettata')],['Rifiutata','Rifiutate',n('Rifiutata')]])}</div>
+ <div class="tw"><table class="stack"><thead><tr><th>Offerta</th><th>Sponsor</th><th>Proposte</th><th class="r">Valore</th><th>Stato</th><th>Validità</th></tr></thead><tbody>
+ ${L.map(o=>{const until=addTo(o.date,+o.validity||30);return `<tr data-of="${o.id}"><td class="first"><div class="who"><div><b>${esc(o.num)}</b><small>${fd(o.date)}</small></div></div></td><td>${esc(co(o.companyId).name)}</td><td class="muted">${o.pkgs.map(p=>esc(p.name.replace('Proposta ',''))).join(' · ')||'—'}</td><td class="r">${eur(ofTotal(o))}</td><td>${chip(o.status,OF_ST[o.status])}</td><td class="nw muted">${o.status==='Inviata'?(days(until)<0?'<span style="color:var(--r)">scaduta</span>':'fino al '+fd(until)):'—'}</td></tr>`}).join('')}</tbody></table>${L.length?'':'<div class="empty">Nessuna offerta. Crea la prima con “Nuova offerta”.</div>'}</div>`}
+function wiz(){const o=OW,s=st.ofstep||0;
+ return `<div class="ph" style="margin-bottom:22px"><div><a href="#" data-ofback class="muted" style="text-decoration:none">← Offerte</a><h1 style="margin-top:8px">${o.companyId?esc(co(o.companyId).name):'Nuova offerta'}</h1><p>${esc(o.num)} · ${fd(o.date)}</p></div><div class="acts">${chip(o.status,OF_ST[o.status])}</div></div>
+ <div class="wsteps">${OSTEPS.map((l,i)=>`<button data-ofstep="${i}" class="${i===s?'cur':''} ${i<s?'done':''}"><span>${i<s?'✓':i+1}</span>${l}</button>`).join('')}</div>
+ <div class="wbody">${[w1,w2,w3,w4,w5][s](o)}</div>
+ <div class="wnav"><button class="btn" data-ofstep="${Math.max(0,s-1)}" ${s?'':'disabled'}>Indietro</button><span style="flex:1"></span>${s<4?`<button class="btn pri" data-ofstep="${s+1}">${s===3?'Vedi l’offerta':'Avanti'}</button>`:''}</div>`}
+const w1=o=>`<div class="fg" style="max-width:720px">
+ <label class="w"><span>Sponsor <em>*</em></span><select data-ofk="companyId">${coOpts(o.companyId)}</select></label>
+ <label>Referente<select data-ofk="contactId"><option value="">—</option>${db.contacts.filter(k=>k.companyId===o.companyId).map(k=>`<option value="${k.id}" ${k.id===o.contactId?'selected':''}>${esc(k.name)} · ${esc(k.role)}</option>`).join('')}</select></label>
+ <label>Commerciale<select data-ofk="owner">${OWNERS.map(x=>`<option ${x===o.owner?'selected':''}>${x}</option>`).join('')}</select></label>
+ <label>Numero offerta<input data-ofk="num" value="${esc(o.num)}"></label><label>Data<input type="date" data-ofk="date" value="${esc(o.date)}"></label>
+ <label class="w">Oggetto<input data-ofk="subject" value="${esc(o.subject)}"></label>
+ <label class="w">Lettera di accompagnamento<textarea data-ofk="intro" style="min-height:150px" placeholder="${esc(defIntro(o))}">${esc(o.intro)}</textarea><span class="hint">Lascia vuoto per usare il testo proposto.</span></label></div>`;
+const w2=o=>`<div style="max-width:760px"><h2 style="margin-bottom:12px">Cosa vuole ottenere lo sponsor?</h2>
+ <div class="goals">${GOALS.map(([k,l])=>`<button data-ofgoal="${k}" class="${o.goals.includes(k)?'on':''}">${l}</button>`).join('')}</div>
+ <div class="fg" style="margin-top:26px"><label>Budget indicativo a stagione<div class="eur"><input type="number" step="1000" min="0" data-ofk="budget" value="${esc(o.budget)}"></div></label>
+ <label>Durata<select data-ofk="seasons">${[1,2,3].map(n=>`<option value="${n}" ${+o.seasons===n?'selected':''}>${n} stagion${n>1?'i':'e'}</option>`).join('')}</select></label></div>
+ <div class="banner" style="margin-top:28px"><div class="tx"><b>Generatore di proposte</b><br><span class="muted">Crea tre alternative (Gold, Silver, Bronze) con gli spazi ancora liberi più adatti agli obiettivi e al budget. Poi le puoi modificare.</span></div><button class="btn pri" data-ofgen>${o.pkgs.length?'Rigenera':'Genera proposte'}</button></div></div>`;
+function w3(o){if(!o.pkgs.length)return `<div class="empty" style="text-align:left">Nessuna proposta. <a href="#" data-ofgen>Generale dagli obiettivi</a> oppure <a href="#" data-ofpadd>creane una vuota</a>.</div>`;
+ const k=st.ofpk=Math.min(st.ofpk||0,o.pkgs.length-1),p=o.pkgs[k],c=pkCalc(o,p);
+ return `<div class="tabs" style="margin:0 0 22px">${o.pkgs.map((x,i)=>`<button data-ofpk="${i}" class="${i===k?'on':''}">${esc(x.name)}<small>${eurK(pkCalc(o,x).net)}</small></button>`).join('')}<button data-ofpadd>+ Proposta</button></div>
+ <div class="fg" style="max-width:720px;margin-bottom:20px"><label>Nome della proposta<input data-ofp="name" value="${esc(p.name)}"></label><label>Di cui in cambio merce o servizi<div class="eur"><input type="number" step="500" min="0" data-ofp="vik" value="${esc(p.vik||'')}" placeholder="0"></div></label></div>
+ <div class="tw"><table class="otab"><thead><tr><th>Spazio</th><th class="r">Quantità</th><th class="r">Prezzo unitario</th><th>Sconto</th><th class="r">Totale</th><th></th></tr></thead><tbody>
+ ${c.rows.map((r,i)=>{const fr=r.a==='free',a=fr?null:as(r.a),free=a?inv(a).free:0;return `<tr><td>${fr?`<input data-ofi="${i}:desc" value="${esc(r.desc||'')}" placeholder="Es. evento dedicato allo stadio">`:`<b>${esc(a.name)}</b><small class="muted" style="display:block">${esc(a.cat)} · ${free} liberi${r.q>free?' · <span style="color:var(--r)">oltre la disponibilità</span>':''}</small>`}</td>
+  <td class="r"><input type="number" min="1" data-ofi="${i}:q" value="${r.q}" style="width:76px;text-align:right" aria-label="Quantità"></td>
+  <td class="r"><div class="eur" style="display:inline-block"><input type="number" min="0" data-ofi="${i}:price" value="${r.price!==''&&r.price!=null?esc(r.price):''}" placeholder="${fr?'0':a.price}" style="width:120px;text-align:right" aria-label="Prezzo"></div></td>
+  <td><input data-ofi="${i}:disc" value="${esc(r.disc||'')}" placeholder="es. 5+3" style="width:92px" aria-label="Sconto"></td><td class="r"><b>${eur(r.tot)}</b></td>
+  <td class="r"><button class="btn ghost ic" data-ofidel="${i}" aria-label="Rimuovi">${ic('x')}</button></td></tr>`}).join('')}</tbody></table></div>
+ <div class="inl" style="max-width:760px"><select id="ofadda" aria-label="Spazio da aggiungere"><option value="">Aggiungi uno spazio…</option>${db.assets.map(a=>`<option value="${a.id}">${esc(a.name)} · ${eur(a.price)} · ${inv(a).free} liberi</option>`).join('')}</select><button class="btn" data-ofiadd>Aggiungi</button><button class="btn ghost" data-offree>+ Voce su misura</button></div>
+ <div class="ototal">${c.list-c.base>0.5?`<div><span>Valore a listino</span><span>${eur(c.list)}</span></div><div><span>Sconti</span><span>−${eur(c.list-c.base)}</span></div>`:''}<div class="big"><span>Totale a stagione</span><span>${eur(c.net)}</span></div>${c.vik?`<div><span>in denaro / in merce</span><span>${eur(c.cash)} / ${eur(c.vik)}</span></div>`:''}</div>
+ <div style="margin-top:16px"><button class="btn ghost del" data-ofpdel="${k}">${ic('trash')}Elimina questa proposta</button></div>`}
+const w4=o=>`<div class="fg" style="max-width:760px">
+ <label><span>Sconto generale (in cascata)</span><div style="display:flex;gap:6px">${[0,1,2].map(i=>`<input type="number" min="0" max="100" data-ofd="${i}" value="${esc(o.disc[i]||'')}" placeholder="${i?'+ %':'%'}" aria-label="Sconto ${i+1}">`).join('')}</div><span class="hint">Vale per tutte le proposte, sopra gli sconti di riga.</span></label>
+ <label>Aumento annuo nei contratti pluriennali (%)<input type="number" step="0.5" min="0" data-ofk="inc" value="${esc(o.inc)}"></label>
+ <label>Pagamento<select data-ofk="pay">${PAYS.map(x=>`<option ${x===o.pay?'selected':''}>${x}</option>`).join('')}</select></label>
+ <label>Validità dell’offerta (giorni)<input type="number" min="1" data-ofk="validity" value="${esc(o.validity)}"></label>
+ <label class="w">Note<textarea data-ofk="notes" placeholder="Es. esclusiva di categoria merceologica per tutta la durata">${esc(o.notes)}</textarea></label>
+ <label class="w">Esclusioni (una per riga)<textarea data-ofk="excl">${esc(o.excl)}</textarea></label></div>
+ <h2 style="margin:34px 0 4px">Prezzo finale</h2><p class="muted" style="margin-top:0">Arrotonda o fissa il prezzo di ogni proposta: nel documento compare solo la cifra finale.</p>
+ <div class="tw" style="max-width:760px"><table class="otab"><thead><tr><th>Proposta</th><th class="r">Calcolato</th><th>Arrotonda</th><th>Prezzo fisso</th><th class="r">Finale</th></tr></thead><tbody>
+ ${o.pkgs.map((p,i)=>{const c=pkCalc(o,p),n=p.net||{};return `<tr><td><b>${esc(p.name)}</b></td><td class="r">${eur(c.base)}</td><td><select data-ofn="${i}:round" ${+n.manual>0?'disabled':''} aria-label="Arrotonda"><option value="">No</option><option value="hundreds" ${n.round==='hundreds'?'selected':''}>Alle centinaia</option><option value="thousands" ${n.round==='thousands'?'selected':''}>Alle migliaia</option></select></td><td><div class="eur"><input type="number" min="0" data-ofn="${i}:manual" value="${esc(n.manual||'')}" placeholder="—" style="width:130px" aria-label="Prezzo fisso"></div></td><td class="r"><b>${eur(c.net)}</b></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">Nessuna proposta</td></tr>'}</tbody></table></div>`;
+const w5=o=>`<div class="acts" style="margin-bottom:20px"><button class="btn pri" data-ofprint>${ic('file')}Stampa o salva PDF</button>
+ ${o.status==='Bozza'?`<button class="btn" data-ofsend>${ic('send')}Segna come inviata</button>`:''}
+ ${o.status==='Bozza'||o.status==='Inviata'?`<button class="btn" data-ofacc>Accettata</button><button class="btn ghost del" data-ofrej>Rifiutata</button>`:''}
+ <span style="flex:1"></span><button class="btn ghost del" data-ofdel>${ic('trash')}Elimina</button></div>
+ <div class="docwrap"><div class="doc" id="doc">${docHtml(o)}</div></div>`;
+function docHtml(o){const c=co(o.companyId),k=ctc(o.contactId),cl=db.club,L=o.pkgs.map(p=>({p,c:pkCalc(o,p)})),N=L.length,ns=Math.max(1,+o.seasons||1);let pn=1;
+ const foot=()=>`<div class="pf"><span>${esc(cl.name)} · Offerta ${esc(o.num)}</span><span>${++pn}</span></div>`;
+ const hd=`<div class="ph2"><span class="crest" style="background:${esc(cl.color)}">${esc(ini(cl.name))}</span><span>${esc(cl.name)}</span></div>`;
+ const goalsL=o.goals.map(g=>(GOALS.find(x=>x[0]===g)||[])[1]).filter(Boolean),ex=(o.excl||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ let h=`<div class="pg cov"><span class="cvc" style="background:${esc(cl.color)}">${esc(ini(cl.name))}</span><div class="cvk">Proposta di partnership · Stagione ${SEASON}${ns>1?' – '+(SY+ns-1)+'/'+String(SY+ns).slice(2):''}</div>
+  <div class="cvt">${esc(c.name)}<br><span>con ${esc(cl.name)}</span></div><div class="cvf"><div><small>Offerta</small>${esc(o.num)}<br>${longD(o.date)}</div><div style="text-align:right"><small>A cura di</small>${esc(o.owner)}<br>Area commerciale</div></div></div>`;
+ h+=`<div class="pg">${hd}<div class="lt2"><div><small>Spettabile</small><b>${esc(c.name)}</b>${k?`<br>Alla cortese attenzione di ${esc(k.name)}${k.role?', '+esc(k.role):''}`:''}${c.city?`<br>${esc(c.city)}`:''}</div><div style="text-align:right"><small>Data</small>${longD(o.date)}<br>Rif. ${esc(o.num)}</div></div>
+  <h2 class="dsub">${esc(o.subject)}</h2><div class="dtx">${esc((o.intro||defIntro(o)).trim()).replace(/\n/g,'<br>')}</div><div class="dsign">Cordiali saluti<br><b>${esc(o.owner)}</b><br>${esc(cl.name)} · Area commerciale</div>${foot()}</div>`;
+ h+=`<div class="pg">${hd}<div class="dk">Perché ${esc(cl.name)}</div><h2 class="dh">Un pubblico fedele, ogni settimana</h2><div class="dstats">${(cl.stats||[]).map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
+  ${goalsL.length?`<div class="dk" style="margin-top:46px">I vostri obiettivi</div><ul class="dgoals">${goalsL.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}
+  ${N?`<div class="dk" style="margin-top:46px">${N>1?'Le proposte':'La proposta'}</div><div class="dcmp">${L.map(({p,c},i)=>`<div><small>Proposta ${letter(i)}</small><b>${esc(p.name)}</b><span>${eur(c.net)}</span><em>a stagione · ${c.rows.length} voci</em></div>`).join('')}</div>`:''}${foot()}</div>`;
+ L.forEach(({p,c},i)=>{const hasD=c.rows.some(r=>r.list-r.tot>0.5);
+  h+=`<div class="pg">${hd}<div class="dk">Proposta ${letter(i)}${N>1?' di '+N:''}</div><h2 class="dh">${esc(p.name)}</h2>
+  <table class="dt"><thead><tr><th>Spazio</th><th class="r">Q.tà</th><th class="r">Listino</th>${hasD?'<th class="r">Sconto</th>':''}<th class="r">Totale</th></tr></thead><tbody>
+  ${c.rows.map(r=>`<tr><td><b>${esc(r.name)}</b><small>${esc(r.cat)}</small></td><td class="r">${r.q}</td><td class="r">${eur(r.list)}</td>${hasD?`<td class="r">${r.list>0&&r.list-r.tot>0.5?(Math.round((1-r.tot/r.list)*1000)/10).toLocaleString('it-IT')+'%':'—'}</td>`:''}<td class="r">${eur(r.tot)}</td></tr>`).join('')||'<tr><td colspan="5">Nessuna voce</td></tr>'}</tbody></table>
+  <div class="dtot">${c.list-c.net>0.5?`<div><span>Valore a listino</span><span>${eur(c.list)}</span></div><div><span>Condizione riservata</span><span>−${eur(c.list-c.net)}</span></div>`:''}<div class="b"><span>Investimento a stagione</span><span>${eur(c.net)}</span></div>${c.vik?`<div><span>di cui in denaro</span><span>${eur(c.cash)}</span></div><div><span>di cui in merce o servizi</span><span>${eur(c.vik)}</span></div>`:''}<div><span>IVA</span><span>esclusa</span></div></div>
+  ${ns>1?`<div class="dk" style="margin-top:34px">Piano pluriennale${+o.inc?' · +'+esc(o.inc)+'% ogni anno':''}</div><table class="dt"><tbody>${c.years.map((v,y)=>`<tr><td>Stagione ${SY+y}/${String(SY+y+1).slice(2)}</td><td class="r">${eur(v)}</td></tr>`).join('')}<tr class="tt"><td><b>Totale contratto</b></td><td class="r"><b>${eur(c.total)}</b></td></tr></tbody></table>`:''}${foot()}</div>`});
+ h+=`<div class="pg">${hd}<div class="dk">Condizioni</div><h2 class="dh">Condizioni dell’offerta</h2><table class="dt"><tbody><tr><td>Validità</td><td class="r">fino al ${longD(addTo(o.date,+o.validity||30))}</td></tr><tr><td>Durata</td><td class="r">${ns} stagion${ns>1?'i sportive':'e sportiva'}</td></tr><tr><td>Pagamento</td><td class="r">${esc(o.pay)}</td></tr>${N>1?`<tr><td>Scelta</td><td class="r">una delle ${N} proposte, a scelta dello sponsor</td></tr>`:''}</tbody></table>
+  ${o.notes?`<div class="dk" style="margin-top:30px">Note</div><div class="dtx">${esc(o.notes).replace(/\n/g,'<br>')}</div>`:''}
+  ${ex.length?`<div class="dk" style="margin-top:30px">Esclusioni</div><ul class="dgoals">${ex.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  <div class="dsig2"><div><span></span>${esc(cl.name)}</div><div><span></span>Per accettazione · ${esc(c.name)}${N>1?'<br>Proposta scelta: ________':''}</div></div>${foot()}</div>`;
+ return h}
+A.offerte=()=>{const w=$('.docwrap'),d=$('#doc');if(w&&d){const z=Math.min(.8,(w.clientWidth-(innerWidth<600?20:40))/794);d.style.zoom=String(Math.max(.3,z))}};
+window.addEventListener('resize',()=>{if(view==='offerte'&&OW&&st.ofstep===4)A.offerte()});
+function syncDeal(o,stage){const p=o.pkgs[o.chosen??0],c=p?pkCalc(o,p):null;let d=db.deals.find(x=>x.id===o.dealId);
+ if(!d){d={id:uid('d'),companyId:o.companyId,contactId:o.contactId,title:`${p?p.name.replace('Proposta ',''):'Partnership'} ${SEASON}`,type:'Sponsorship',stage,value:0,prob:PROB[stage],close:addTo(o.date,+o.validity||30),owner:o.owner,assets:[],notes:`Offerta ${o.num}`,created:iso(TODAY)};db.deals.push(d);o.dealId=d.id}
+ d.stage=stage;d.prob=PROB[stage];if(c){d.value=Math.round(c.total);d.assets=p.items.filter(i=>i.a!=='free').map(i=>({a:i.a,q:+i.q||1}))}return d}
+function doAccept(i){const o=OW;o.chosen=i;o.status='Accettata';const p=o.pkgs[i],c=pkCalc(o,p),d=syncDeal(o,'Vinto'),ns=Math.max(1,+o.seasons||1),end=`${SY+ns}-06-30`;
+ const n=/unica/i.test(o.pay)?1:/^2 rate/.test(o.pay)?2:/^3 rate/.test(o.pay)?3:9,share=c.net?c.cash/c.net:0,inst=[];
+ if(share>0)for(let y=0;y<ns;y++)for(let k=0;k<n;k++){const dd=new Date(TODAY);dd.setMonth(dd.getMonth()+y*12+(n===9?k:k*4));inst.push({id:uid('i'),due:iso(dd),amount:Math.round(c.years[y]*share/n),paid:false})}
+ const t={id:uid('t'),dealId:d.id,companyId:o.companyId,title:p.name.replace('Proposta ','Partnership ')+' '+SEASON,type:share>0?'Sponsorship':'Cambio merce',start:iso(TODAY),end,cash:Math.round(c.total*share),vik:Math.round(c.total*(1-share)),assets:d.assets.slice(),renewal:'Non dovuto',notes:`Da offerta ${o.num}`,inst,dels:c.rows.map(r=>({id:uid('d'),text:`${r.name} ×${r.q}`,due:end,done:false}))};
+ db.contracts.push(t);co(o.companyId).status='Cliente';save();render();toast('Offerta accettata: contratto creato');openContract(t.id)}
+function ofRefresh(sel){const y=scrollY;render();scrollTo(0,y);if(sel){const el=document.querySelector(sel);if(el){el.focus();try{const l=el.value.length;el.setSelectionRange(l,l)}catch(_){}}}}
+const OFSEL='[data-ofk],[data-ofp],[data-ofi],[data-ofd],[data-ofn]';
+const selOf=el=>{for(const k of ['ofk','ofp','ofi','ofd','ofn'])if(el.dataset[k]!=null)return `[data-${k}="${el.dataset[k]}"]`;return null};
+function ofSet(t){const d=t.dataset,o=OW;let v=t.value;if(t.type==='number')v=v===''?'':+v;
+ if(d.ofk){o[d.ofk]=v;if(d.ofk==='companyId')o.contactId=(db.contacts.find(k=>k.companyId===v)||{}).id||''}
+ else if(d.ofp)o.pkgs[st.ofpk||0][d.ofp]=v;
+ else if(d.ofi){const [i,k]=d.ofi.split(':');o.pkgs[st.ofpk||0].items[+i][k]=v}
+ else if(d.ofd)o.disc[+d.ofd]=v;
+ else if(d.ofn){const [i,k]=d.ofn.split(':'),p=o.pkgs[+i];p.net=p.net||{};p.net[k]=v;if(!p.net.round&&!(+p.net.manual>0))p.net=null}
+ save()}
+document.addEventListener('input',e=>{const t=e.target;if(OW&&t.matches(OFSEL)&&t.tagName!=='SELECT'){ofSet(t);t.dataset.dirty='1'}});
+document.addEventListener('change',e=>{const t=e.target;if(OW&&t.tagName==='SELECT'&&t.matches(OFSEL)){ofSet(t);ofRefresh()}});
+document.addEventListener('focusout',e=>{const t=e.target;if(!OW||!t.matches||!t.matches(OFSEL)||!t.dataset.dirty)return;delete t.dataset.dirty;const r=e.relatedTarget;if(r&&r.closest('button,a'))return;
+ const sel=r&&r.matches(OFSEL)?selOf(r):null;setTimeout(()=>ofRefresh(sel),0)});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-radd],[data-pr],[data-rimp],[data-rnew],[data-ofnew],[data-of],[data-ofback],[data-ofstep],[data-ofgoal],[data-ofgen],[data-ofpk],[data-ofpadd],[data-ofpdel],[data-ofidel],[data-ofiadd],[data-offree],[data-ofprint],[data-ofsend],[data-ofacc],[data-ofrej],[data-ofdel],[data-ofpick]');if(!el)return;
+ e.preventDefault();const d=el.dataset,o=OW,pk=o&&o.pkgs[st.ofpk||0];
+ if(d.radd!=null)return addProspect(d.radd);
+ if(d.rnew!=null){const id=addProspect(d.rnew,true);closeAll();return startOffer(id)}
+ if(d.pr)return openProspect(d.pr);
+ if(d.rimp!=null)return openImport();
+ if(d.ofnew!=null){closeAll();return startOffer(d.ofnew||'')}
+ if(d.of)return openOffer(d.of);
+ if(d.ofback!=null){OW=null;return render(true)}
+ if(!o)return;
+ if(d.ofstep!=null){const n=+d.ofstep;if(n>0&&!o.companyId){st.ofstep=0;render();return toast('Scegli prima lo sponsor')}
+  if(n>=2&&!o.pkgs.length){o.pkgs=genPkgs(o);st.ofpk=0;save();if(o.pkgs.length)toast('Ho preparato '+o.pkgs.length+' proposte dagli obiettivi')}
+  st.ofstep=n;render(true);return scrollTo(0,0)}
+ if(d.ofgoal){const i=o.goals.indexOf(d.ofgoal);i<0?o.goals.push(d.ofgoal):o.goals.splice(i,1);save();return ofRefresh()}
+ if(d.ofgen!=null){const old=o.pkgs;o.pkgs=genPkgs(o);st.ofpk=0;st.ofstep=2;save();render(true);return toast(o.pkgs.length?`${o.pkgs.length} proposte pronte`:'Nessuno spazio libero adatto: prova altri obiettivi',old.length?()=>{o.pkgs=old;save();render()}:null)}
+ if(d.ofpk){st.ofpk=+d.ofpk;return render()}
+ if(d.ofpadd!=null){o.pkgs.push({id:uid('k'),name:'Proposta '+letter(o.pkgs.length),items:[],vik:0,net:null});st.ofpk=o.pkgs.length-1;st.ofstep=2;save();return render()}
+ if(d.ofpdel){const i=+d.ofpdel,rm=o.pkgs.splice(i,1)[0];st.ofpk=0;save();render();return toast('Proposta eliminata',()=>{o.pkgs.splice(i,0,rm);save();render()})}
+ if(d.ofidel){pk.items.splice(+d.ofidel,1);save();return ofRefresh()}
+ if(d.ofiadd!=null){const a=$('#ofadda').value;if(!a)return toast('Scegli uno spazio dall’elenco');const ex=pk.items.find(x=>x.a===a);ex?ex.q=(+ex.q||0)+1:pk.items.push({a,q:1,price:'',disc:''});save();return ofRefresh()}
+ if(d.offree!=null){pk.items.push({a:'free',desc:'',q:1,price:'',disc:''});save();return ofRefresh(`[data-ofi="${pk.items.length-1}:desc"]`)}
+ if(d.ofprint!=null)return printDoc();
+ if(d.ofsend!=null){o.status='Inviata';syncDeal(o,'Proposta');db.acts.push({id:uid('v'),companyId:o.companyId,type:'Chiamata',subject:`Follow-up offerta ${o.num}`,due:add(7),done:false,owner:o.owner});save();render();return toast('Inviata: trattativa in “Proposta” e promemoria tra 7 giorni')}
+ if(d.ofacc!=null){if(o.pkgs.length<=1)return o.pkgs.length?doAccept(0):toast('Aggiungi almeno una proposta');
+  $('#modal').classList.remove('cmd');$('#modal').innerHTML=`<div class="mh"><h2 style="font-size:17px">Quale proposta ha scelto lo sponsor?</h2><button class="btn ghost ic" data-mclose aria-label="Chiudi">${ic('x')}</button></div><div class="mb"><div class="lst">${o.pkgs.map((p,i)=>{const c=pkCalc(o,p);return `<div class="click" data-ofpick="${i}"><div class="tx"><b>${esc(p.name)}</b><small>${c.rows.length} voci</small></div><b class="nw">${eur(c.net)}</b></div>`}).join('')}</div></div>`;
+  $('#modal').classList.add('on');$('#scrim').classList.add('on');return}
+ if(d.ofpick!=null){$('#modal').classList.remove('on');$('#scrim').classList.remove('on');return doAccept(+d.ofpick)}
+ if(d.ofrej!=null){o.status='Rifiutata';const dl=db.deals.find(x=>x.id===o.dealId);if(dl){dl.stage='Perso';dl.prob=0}save();render();return toast('Offerta segnata come rifiutata')}
+ if(d.ofdel!=null)return confirmBox('Eliminare questa offerta?','L’offerta sparisce dal registro. Trattative e contratti già creati restano.','Elimina',()=>{db.offers=db.offers.filter(x=>x!==o);OW=null;save();render(true);toast('Offerta eliminata')},'del')});
+function printDoc(){const d=$('#doc');if(!d)return;let r=$('#printroot');if(!r){r=document.createElement('div');r.id='printroot';document.body.appendChild(r)}
+ r.innerHTML=d.innerHTML;document.body.classList.add('printing');const old=document.title;document.title=(OW.num+'_'+co(OW.companyId).name).replace(/[^\w-]+/g,'_');
+ try{window.print()}catch(_){toast('Stampa non disponibile qui: usa il sito pubblicato')}
+ setTimeout(()=>{document.body.classList.remove('printing');r.innerHTML='';document.title=old},600)}
+function ensureExtras(){if(!db.club.stats)db.club.stats=[['8.500','spettatori di media a partita'],['120.000','follower sui social del club'],['38','partite trasmesse in streaming'],['1.200','ragazzi nel settore giovanile']];
+ if(!db.prospects)db.prospects=seedProspects();
+ if(!db.offers){db.offers=[];const mk=(cid,stt,goals,b,ago,deal)=>{const o=newOffer(cid);o.goals=goals;o.budget=b;o.date=add(-ago);o.pkgs=genPkgs(o);o.status=stt;if(deal)o.dealId=deal;db.offers.push(o)};
+  if(db.companies.some(c=>c.id==='c11'))mk('c11','Inviata',['csr','digital'],90000,6,'d1');if(db.companies.some(c=>c.id==='c10'))mk('c10','Bozza',['merce','stadio'],30000,1,'')}
+ save()}
+
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==view)go(h)});
-applyClub();go(location.hash.slice(1)||'home');
+ensureExtras();applyClub();go(location.hash.slice(1)||'home');
 }
 </script>
 </body>
