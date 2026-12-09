@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestionale Calcio Commerciale</title>
+<meta name="claude:search" content="Proof of concept di un CRM commerciale per una società di calcio: pipeline kanban delle sponsorizzazioni, database aziende e contatti, inventario degli spazi pubblicitari, monitoraggio contratti con rate, cambi merce e deliverables, agenda e dashboard KPI. Interfaccia gestionale con barra laterale granata, simile a un CRM di sponsorship come KORE o SponsorCX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: operativo, sobrio, da ufficio commerciale di un club
+   IDEA: il tabellone dello stadio + la distinta di gara: numeri grandi condensati, righe ordinate
+   PICTURE: la dashboard stessa (target stagionale, incassi mensili) e la kanban della pipeline
+   COLOUR and TYPE: granata del club come campo dominante, bianco, verde prato solo per incassato/vinto; Barlow Condensed + Inter
+   LAYOUT: barra laterale fissa, contenuto a griglia fluida, cassetto laterale per le schede */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4f2,#141012);--card:light-dark(#fff,#1e181b);--ink:light-dark(#1d1416,#f1eaec);--mut:light-dark(#6d6265,#a99ca0);
+--line:light-dark(#e6e0dd,#33282c);--brand:#7a1f2b;--brand2:#4a111a;--brandT:light-dark(#7a1f2b,#e48a97);
+--ok:light-dark(#1f7a45,#5cc98a);--warn:light-dark(#a96400,#f0b24a);--bad:light-dark(#b42332,#ff7d88);--soft:light-dark(#f3ecec,#2a2024);--hi:light-dark(#fbf1f2,#2a1a1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Inter,sans-serif;letter-spacing:.2px}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.05;margin:0;font-weight:700}
+h2{font-size:22px;margin:0 0 10px;font-weight:600}h3{font-size:18px;margin:0 0 6px;font-weight:600}
+a{color:var(--brandT)}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+nav.side{background:var(--brand2);color:#f6e7e9;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:10px;align-items:center;padding:4px 8px 18px}
+.logo b{font:700 20px/1 "Barlow Condensed",sans-serif;display:block}.logo small{opacity:.7;font-size:12px}
+nav.side button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;color:inherit;font:inherit;padding:10px 12px;border-radius:8px;cursor:pointer;text-align:left;min-height:42px}
+nav.side button:hover{background:#ffffff14}nav.side button.on{background:var(--brand);color:#fff;font-weight:600}
+nav.side svg{width:18px;height:18px;flex:none;opacity:.85}
+.cnt{margin-left:auto;font-size:12px;background:#ffffff22;border-radius:10px;padding:0 7px}
+main{padding:22px clamp(14px,3vw,36px) 60px;max-width:1440px;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.top p{margin:4px 0 0;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:42px}
+textarea{min-height:90px;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--brandT);outline-offset:1px}
+.btn{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 14px;min-height:42px;cursor:pointer;white-space:nowrap}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}.btn.s{padding:5px 10px;min-height:32px;font-size:13px}
+.btn.d{color:var(--bad)}.btn:hover{filter:brightness(1.05)}
+.grid{display:grid;gap:14px}.k6{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.g2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi .l{color:var(--mut);font-size:13px}.kpi .v{font:700 34px/1.1 "Barlow Condensed",sans-serif;margin:4px 0}.kpi .s{font-size:13px;color:var(--mut)}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.bar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;display:flex}.bar i{display:block;height:100%}
+.hero{background:var(--brand);color:#fff;border:0}.hero .l,.hero .s{color:#f3d6da}
+.tgt{height:26px;border-radius:6px;background:#ffffff26;display:flex;overflow:hidden;margin:12px 0 8px}
+.tgt i{display:block;height:100%}.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px}.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.rows .r{display:grid;grid-template-columns:120px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.rows .r .bar{height:16px}.rows .r b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--hi)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--soft);white-space:nowrap}
+.c-ok{background:light-dark(#e2f3e8,#173524);color:var(--ok)}.c-warn{background:light-dark(#fbefd9,#3a2a10);color:var(--warn)}
+.c-bad{background:light-dark(#fbe3e5,#3d171c);color:var(--bad)}.c-br{background:var(--hi);color:var(--brandT)}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list li:last-child{border:0}.list small{color:var(--mut);display:block}
+.empty{color:var(--mut);font-size:14px;padding:10px 0}
+.kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px}
+.col{background:var(--soft);border-radius:12px;padding:10px;min-height:300px}
+.col.drag{outline:2px dashed var(--brandT)}
+.col header{display:flex;justify-content:space-between;align-items:baseline;padding:2px 4px 10px}
+.col header b{font:600 18px "Barlow Condensed",sans-serif}.col header small{color:var(--mut);font-size:12.5px}
+.deal{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:grab}
+.deal .t{font-weight:600;font-size:14px}.deal .m{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px;gap:8px}
+.deal .mv{margin-top:8px}.deal .mv .btn{min-height:30px;padding:2px 10px}.deal .v{font-weight:600;color:var(--ink);white-space:nowrap}
+.ov{position:fixed;inset:0;background:#0007;display:none;z-index:20}.ov.on{display:block}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(640px,100%);background:var(--bg);z-index:21;transform:translateX(105%);transition:transform .22s;overflow:auto;padding:20px;box-shadow:-8px 0 30px #0003}
+.drawer.on{transform:none}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:90vh;overflow:auto;background:var(--card);border-radius:14px;z-index:30;padding:20px;display:none}
+.modal.on{display:block}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.form label.w{grid-column:1/-1}.form input,.form select,.form textarea{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:16px}
+.sec{margin-top:18px}.sec h3{display:flex;justify-content:space-between;align-items:center}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.meta div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}.meta small{color:var(--mut);display:block;font-size:12px}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.chk input{width:20px;height:20px;min-height:0;accent-color:var(--brand)}.chk.done span{text-decoration:line-through;color:var(--mut)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:40;display:none;gap:12px;align-items:center;font-size:14px}
+.toast.on{display:flex}.toast button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.note{font-size:12.5px;color:var(--mut)}
+.mtop{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}nav.side{position:fixed;inset:0 auto 0 0;width:250px;z-index:25;transform:translateX(-105%);transition:transform .2s}nav.side.on{transform:none}
+.mtop{display:flex;align-items:center;gap:10px;background:var(--brand2);color:#fff;padding:10px 14px;position:sticky;top:0;z-index:10}.mtop button{background:none;border:0;color:#fff;font-size:22px;min-height:44px;min-width:44px}
+.g2{grid-template-columns:1fr}}
+@media(max-width:600px){.form{grid-template-columns:1fr}.rows .r{grid-template-columns:90px minmax(0,1fr) 80px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.drawer,nav.side{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="mtop"><button id="burger" aria-label="Menu">☰</button><b>Gestionale Commerciale</b></div>
+<div class="app">
+<nav class="side" id="side">
+  <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 30 7v10c0 8-6 13-13 15C10 30 4 25 4 17V7z" fill="#fff"/><path d="M17 5 27 9v8c0 6-4.5 10-10 12V5z" fill="#7a1f2b"/></svg>
+  <div><b>US Città Calcio</b><small>Area commerciale · 2026/27</small></div></div>
+  <div id="nav"></div>
+</nav>
+<main id="main"></main>
+</div>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Dettaglio"></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast"><span id="tmsg"></span><button id="tundo">Annulla</button></div>
+
+<script>
+{
+// ---------- utilità ----------
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'}).format(n||0);
+const eurK=n=>Math.abs(n)>=1e6?'€ '+(n/1e6).toLocaleString('it-IT',{maximumFractionDigits:2})+' M':Math.abs(n)>=1e3?'€ '+Math.round(n/1e3).toLocaleString('it-IT')+' k':eur(n);
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const TODAY=(()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
+const P=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=n=>{const d=new Date(TODAY);d.setDate(d.getDate()+n);return iso(d)};
+const days=s=>Math.round((P(s)-TODAY)/864e5);
+const fd=s=>s?P(s).toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'2-digit'}):'—';
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+const sum=(a,f)=>a.reduce((t,x)=>t+(+f(x)||0),0);
+// stagione: 1 luglio – 30 giugno
+const SY=TODAY.getMonth()>=6?TODAY.getFullYear():TODAY.getFullYear()-1;
+const S0=`${SY}-07-01`,S1=`${SY+1}-06-30`;
+
+const STAGES=['Lead','Qualificato','Proposta','Negoziazione','Vinto','Perso'];
+const PROB={Lead:10,Qualificato:25,Proposta:50,Negoziazione:75,Vinto:100,Perso:0};
+const TYPES=['Sponsorship','Cambio merce','Partnership','Hospitality','Pubblicità'];
+const TIERS=['Main sponsor','Premium partner','Official partner','Fornitore ufficiale','Business club','Local partner'];
+const OWNERS=['Giulia Rossi','Marco Bianchi','Sara Conti'];
+const SECTORS=['Automotive','Banche e assicurazioni','Energia','Food & beverage','GDO','Edilizia','Hospitality','Logistica','Servizi professionali','Sanità','Telecomunicazioni','Abbigliamento'];
+const ACATS=['Maglia','Stadio','Media','Hospitality','Digital','Naming','Eventi','Partnership'];
+
+// ---------- dati demo ----------
+function seed(){
+  const A=[['Fronte maglia (main sponsor)','Maglia','esclusiva',1,450000],['Retro maglia','Maglia','esclusiva',1,180000],['Manica','Maglia','esclusiva',1,120000],['Pantaloncino','Maglia','esclusiva',1,60000],
+  ['LED bordocampo 3\' a gara','Stadio','pacchetto',40,15000],['Cartellone fisso tribuna','Stadio','posizione',12,12000],['Backdrop interviste','Media','posizione',6,25000],['Skybox stagionale','Hospitality','box',8,35000],
+  ['Seat Business Club','Hospitality','posto',120,3500],['Post social sponsorizzato','Digital','post',150,800],['Naming Settore Giovanile','Naming','esclusiva',1,90000],['Matchday sponsor','Eventi','gara',19,8000],
+  ['Categoria fornitore ufficiale','Partnership','categoria',15,10000],['Banner app e newsletter','Digital','mese',40,1200]].map((a,i)=>({id:'a'+i,name:a[0],cat:a[1],unit:a[2],qty:a[3],price:a[4]}));
+  const C=[['Banca Collinare','Banche e assicurazioni','Città','Cliente','Main sponsor'],['Ripamonti Auto','Automotive','Città','Cliente','Premium partner'],['Energia Tre Valli','Energia','Valle Alta','Cliente','Premium partner'],
+  ['Valverde Latticini','Food & beverage','Borgo San Pietro','Cliente','Official partner'],['Birrificio Rocca','Food & beverage','Città','Cliente','Fornitore ufficiale'],['Hotel Belvedere','Hospitality','Lago Verde','Cliente','Fornitore ufficiale'],
+  ['Velox Sportwear','Abbigliamento','Milano','Cliente','Fornitore ufficiale'],['Edilnova Costruzioni','Edilizia','Città','Cliente','Business club'],['Studio Ferri & Associati','Servizi professionali','Città','Cliente','Business club'],
+  ['Farmacia Centrale','Sanità','Città','Cliente','Local partner'],['Logistica Nordest','Logistica','Padova','Prospect',''],['TelcoLink','Telecomunicazioni','Milano','Prospect',''],
+  ['Supermercati Primavera','GDO','Città','Prospect',''],['Assicurazioni Fiordaliso','Banche e assicurazioni','Torino','Prospect',''],['Pastificio Marelli','Food & beverage','Valle Alta','Prospect',''],
+  ['Tecnoserramenti','Edilizia','Borgo San Pietro','Ex cliente',''],['Acqua Sorgente Alta','Food & beverage','Valle Alta','Prospect',''],['Ottica Bellini','Servizi professionali','Città','Ex cliente','']]
+  .map((c,i)=>({id:'c'+i,name:c[0],sector:c[1],city:c[2],status:c[3],tier:c[4],web:c[0].toLowerCase().replace(/[^a-z]/g,'')+'.it',owner:OWNERS[i%3],notes:''}));
+  const nm=['Luca Ferrari','Elena Galli','Paolo Moretti','Chiara Fontana','Andrea Gatti','Francesca Riva','Stefano Lombardi','Marta Colombo','Davide Greco','Silvia Marino','Roberto Costa','Laura Bruno','Matteo Rinaldi','Valentina Leone','Simone Villa','Giorgia Serra','Alessio Fabbri','Irene Caruso','Fabio Ricci','Nadia Pellegrini','Tommaso Sala','Beatrice Longo','Enrico Mancini','Alice Barbieri'];
+  const roles=[['Direttore marketing','Decisore'],['Amministratore delegato','Decisore'],['Brand manager','Influencer'],['Responsabile acquisti','Operativo'],['Titolare','Decisore'],['Ufficio eventi','Operativo']];
+  const K=nm.map((n,i)=>{const r=roles[i%roles.length];const c=C[i%C.length];const [f,l]=n.toLowerCase().split(' ');
+    return {id:'k'+i,companyId:c.id,name:n,role:r[0],decision:r[1],email:`${f}.${l}@${c.web}`,phone:`+39 3${pad(20+i)} ${100+i*7} ${1000+i*37}`,last:add(-((i*11)%70))}});
+  const ct=(i,cid,title,type,start,end,cash,vik,assets,ren,dels,nInst)=>{
+    const inst=[],st=P(start),n=cash?nInst:0,yrs=Math.max(1,Math.round((P(end)-st)/(365.25*864e5)));
+    for(let y=0;y<yrs;y++)for(let k=0;k<n;k++){const d=new Date(st);d.setMonth(d.getMonth()+y*12+Math.round(k*12/n));const due=iso(d);
+      inst.push({id:uid('i'),due,amount:Math.round(cash/(n*yrs)),paid:days(due)<0&&!(i%4===1&&iso(d)>=S0&&k===Math.floor((n-1)/2))})}
+    return {id:'t'+i,companyId:cid,title,type,start,end,cash,vik,assets,renewal:ren,inst,dels:dels.map((d,j)=>({id:uid('d'),text:d[0],due:d[1],done:d[2]})),notes:''}};
+  const T=[
+   ct(0,'c0','Main sponsor 2025-2028','Sponsorship',`${SY-1}-07-01`,`${SY+2}-06-30`,420000,0,[{a:'a0',q:1},{a:'a7',q:1},{a:'a6',q:2}],'Non dovuto',[['Logo fronte maglia gara e allenamento',S0,true],['Conferenza stampa presentazione maglia',`${SY}-07-20`,true],['Skybox: 19 gare',S1,false],['Report esposizione TV di metà stagione',add(20),false],['Evento clienti al centro sportivo',add(75),false]],4),
+   ct(1,'c1','Retro maglia + flotta auto','Sponsorship',`${SY}-07-01`,`${SY+1}-06-30`,150000,60000,[{a:'a1',q:1},{a:'a4',q:1}],'Da rinnovare',[['Logo retro maglia',S0,true],['Consegna 6 auto staff tecnico',`${SY}-08-01`,true],['Test drive day allo stadio',add(-10),false],['4 post social dedicati',add(40),false]],4),
+   ct(2,'c2','Partner energetico + LED','Sponsorship',`${SY}-07-01`,`${SY+2}-06-30`,95000,0,[{a:'a4',q:6},{a:'a9',q:10}],'Non dovuto',[['Uscite LED 6 pacchetti',S1,false],['Campagna risparmio energetico tifosi',add(25),false],['10 post social',add(60),false]],3),
+   ct(3,'c3','Official partner latticini','Sponsorship',`${SY}-07-01`,add(55),40000,15000,[{a:'a5',q:4},{a:'a11',q:3}],'In trattativa',[['Cartelloni tribuna x4',S0,true],['Degustazione matchday',add(-20),true],['Matchday dedicato',add(15),false]],2),
+   ct(4,'c4','Birra ufficiale – cambio merce','Cambio merce',`${SY}-07-01`,add(80),0,45000,[{a:'a12',q:1},{a:'a5',q:1}],'Da rinnovare',[['Fornitura hospitality 19 gare',S1,false],['Logo su bicchieri stadio',S0,true]],1),
+   ct(5,'c5','Hotel ufficiale prima squadra','Cambio merce',`${SY}-07-01`,`${SY+1}-06-30`,0,38000,[{a:'a12',q:1},{a:'a8',q:6}],'Da rinnovare',[['Ritiri pre-gara (notti)',S1,false],['Ritiro estivo',`${SY}-07-25`,true]],1),
+   ct(6,'c6','Kit tecnico 2026-2029','Partnership',`${SY}-07-01`,`${SY+3}-06-30`,80000,220000,[{a:'a3',q:1},{a:'a12',q:1}],'Non dovuto',[['Fornitura kit gara',`${SY}-07-10`,true],['Fornitura kit settore giovanile',`${SY}-08-30`,true],['Store: lancio terza maglia',add(30),false]],2),
+   ct(7,'c7','Skybox + Business club','Hospitality',`${SY}-08-01`,add(25),42000,0,[{a:'a7',q:1},{a:'a8',q:4}],'In trattativa',[['Accrediti skybox stagione',S1,false],['Cena di Natale Business Club',add(12),false]],2),
+   ct(8,'c8','Business club 4 posti','Hospitality',`${SY}-08-01`,`${SY+1}-06-30`,14000,0,[{a:'a8',q:4}],'Da rinnovare',[['Tessere Business Club',`${SY}-08-10`,true]],1),
+   ct(9,'c9','Partner salute settore giovanile','Pubblicità',`${SY}-09-01`,`${SY+1}-06-30`,18000,4000,[{a:'a13',q:6},{a:'a9',q:6}],'Da rinnovare',[['Banner app 6 mesi',S1,false],['Giornata screening giovani',add(-3),false]],2),
+   ct(10,'c15','Cartellone tribuna 2024/25','Pubblicità',`${SY-2}-07-01`,`${SY-1}-06-30`,12000,0,[{a:'a5',q:1}],'Non rinnova',[['Cartellone',`${SY-2}-07-01`,true]],1)];
+  const dl=(i,cid,title,type,stage,value,close,assets)=>({id:'d'+i,companyId:cid,contactId:K.find(k=>k.companyId===cid)?.id||'',title,type,stage,value,prob:PROB[stage],close,owner:OWNERS[i%3],assets,notes:'',created:add(-60+i*3)});
+  const D=[dl(0,'c10','Fornitore logistico ufficiale','Cambio merce','Lead',30000,add(70),[{a:'a12',q:1}]),dl(1,'c11','Naming Settore Giovanile','Sponsorship','Proposta',90000,add(35),[{a:'a10',q:1}]),
+   dl(2,'c12','Manica 2026/27','Sponsorship','Negoziazione',110000,add(14),[{a:'a2',q:1}]),dl(3,'c13','Backdrop + LED','Pubblicità','Qualificato',60000,add(45),[{a:'a6',q:1},{a:'a4',q:2}]),
+   dl(4,'c14','Pasta ufficiale cambio merce','Cambio merce','Proposta',25000,add(30),[{a:'a12',q:1}]),dl(5,'c16','Acqua ufficiale','Cambio merce','Negoziazione',35000,add(10),[{a:'a12',q:1},{a:'a4',q:1}]),
+   dl(6,'c3','Rinnovo latticini 3 anni','Sponsorship','Negoziazione',60000,add(40),[{a:'a5',q:4}]),dl(7,'c7','Rinnovo skybox','Hospitality','Proposta',45000,add(20),[{a:'a7',q:1}]),
+   dl(8,'c17','Ritorno partner ottica','Pubblicità','Lead',8000,add(90),[{a:'a9',q:5}]),dl(9,'c15','Business club 2 posti','Hospitality','Qualificato',7000,add(50),[{a:'a8',q:2}]),
+   dl(10,'c11','Banner app e social','Pubblicità','Perso',12000,add(-15),[]),dl(11,'c1','Matchday Ripamonti','Partnership','Vinto',8000,add(-25),[{a:'a11',q:1}]),
+   dl(12,'c12','Matchday Natale','Pubblicità','Lead',8000,add(25),[{a:'a11',q:1}]),dl(13,'c13','Skybox aziendale','Hospitality','Lead',35000,add(60),[{a:'a7',q:1}]),
+   dl(14,'c2','Estensione LED +4','Sponsorship','Qualificato',60000,add(55),[{a:'a4',q:4}])];
+  const ac=(i,cid,type,subj,due,done)=>({id:'v'+i,companyId:cid,type,subject:subj,due,done,owner:OWNERS[i%3]});
+  const V=[ac(0,'c12','Meeting','Presentazione proposta manica',add(2),false),ac(1,'c3','Chiamata','Rinnovo: definire sconto pluriennale',add(0),false),ac(2,'c7','Email','Inviare proposta rinnovo skybox',add(-2),false),
+   ac(3,'c11','Meeting','Visita centro sportivo con DG',add(5),false),ac(4,'c1','Task','Sollecito rata scaduta',add(-1),false),ac(5,'c16','Chiamata','Chiarimenti fornitura acqua',add(1),false),
+   ac(6,'c0','Meeting','Report esposizione metà stagione',add(18),false),ac(7,'c10','Email','Primo contatto + media kit',add(3),false),ac(8,'c14','Chiamata','Follow-up proposta pasta',add(-4),false),
+   ac(9,'c2','Task','Preparare report LED novembre',add(-8),true),ac(10,'c4','Meeting','Rinnovo cambio merce birra',add(9),false),ac(11,'c13','Email','Inviare listino backdrop',add(-12),true)];
+  return {v:1,target:1800000,assets:A,companies:C,contacts:K,contracts:T,deals:D,acts:V};
+}
+const KEY='gc_db_v1';
+let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!db||!db.companies)db=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const co=id=>db.companies.find(c=>c.id===id)||{name:'—'};
+const as=id=>db.assets.find(a=>a.id===id)||{name:'—',price:0};
+
+// ---------- calcoli ----------
+const cStatus=t=>days(t.start)>0?'Futuro':days(t.end)<0?'Scaduto':days(t.end)<=90?'In scadenza':'Attivo';
+const live=t=>cStatus(t)!=='Scaduto';
+const overlaps=t=>!(t.end<S0||t.start>S1);
+const seasonShare=t=>{ // quota del valore annuale imputata alla stagione corrente
+  const yrs=Math.max(1,(P(t.end)-P(t.start))/(365.25*864e5));return overlaps(t)?(t.cash+t.vik)/Math.max(1,Math.round(yrs)):0};
+const paidPct=t=>{const tot=sum(t.inst,i=>i.amount);return tot?sum(t.inst.filter(i=>i.paid),i=>i.amount)/tot:1};
+const delPct=t=>t.dels.length?t.dels.filter(d=>d.done).length/t.dels.length:1;
+const openDeals=()=>db.deals.filter(d=>d.stage!=='Vinto'&&d.stage!=='Perso');
+const inv=a=>{const sold=sum(db.contracts.filter(t=>live(t)&&overlaps(t)),t=>sum(t.assets.filter(x=>x.a===a.id),x=>x.q));
+  const opt=sum(db.deals.filter(d=>d.stage==='Proposta'||d.stage==='Negoziazione'),d=>sum(d.assets.filter(x=>x.a===a.id),x=>x.q));
+  return {sold,opt,free:Math.max(0,a.qty-sold-opt)}};
+const sCls={Attivo:'c-ok','In scadenza':'c-warn',Scaduto:'c-bad',Futuro:'c-br'};
+const rCls={'Da rinnovare':'c-warn','In trattativa':'c-br','Rinnovato':'c-ok','Non rinnova':'c-bad','Non dovuto':''};
+
+// ---------- navigazione ----------
+const ICO={dash:'M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z',pipe:'M3 5h4v14H3zm7 0h4v9h-4zm7 0h4v5h-4z',comp:'M4 21V5l8-3 8 3v16h-6v-5h-4v5z',cont:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9c0-4 4-6 8-6s8 2 8 6z',
+ ctr:'M6 2h9l5 5v15H6zm8 1v5h5M9 13h8M9 17h6',inv:'M3 7l9-4 9 4v10l-9 4-9-4zm9 4v10M3 7l9 4 9-4',act:'M7 2v3M17 2v3M3 8h18M4 5h16v16H4zm4 8 3 3 5-5',res:'M4 4h16v4H4zm0 6h10v4H4zm0 6h16v4H4z',data:'M4 6c0-2 16-2 16 0v12c0 2-16 2-16 0zm0 0c0 2 16 2 16 0M4 12c0 2 16 2 16 0'};
+const VIEWS=[['dashboard','Dashboard','dash'],['pipeline','Pipeline','pipe'],['aziende','Aziende','comp'],['contatti','Contatti','cont'],['contratti','Contratti','ctr'],['inventario','Inventario asset','inv'],['attivita','Attività','act'],['analisi','Analisi CRM','res'],['dati','Dati','data']];
+let view='dashboard',q='',filt={};
+function nav(){const late=db.acts.filter(a=>!a.done&&days(a.due)<=0).length,exp=db.contracts.filter(t=>cStatus(t)==='In scadenza').length;
+  const cnt={pipeline:openDeals().length,attivita:late,contratti:exp};
+  $('#nav').innerHTML=VIEWS.map(([k,l,i])=>`<button data-v="${k}" class="${k===view?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="${ICO[i]}"/></svg>${l}${cnt[k]?`<span class="cnt">${cnt[k]}</span>`:''}</button>`).join('')}
+function go(v){view=VIEWS.some(x=>x[0]===v)?v:'dashboard';q='';filt={};render();$('#side').classList.remove('on');window.scrollTo(0,0);
+  try{if(location.hash.slice(1)!==view)history.replaceState(null,'','#'+view)}catch(e){}}
+function render(){nav();$('#main').innerHTML=R[view]();after[view]&&after[view]()}
+const top=(t,sub,tools='')=>`<div class="top"><div><h1>${t}</h1><p>${sub}</p></div><div class="tools">${tools}</div></div>`;
+const sel=(id,opts,v,all)=>`<select id="${id}">${all?`<option value="">${all}</option>`:''}${opts.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+const search=ph=>`<input id="q" type="search" placeholder="${ph}" value="${esc(q)}" aria-label="Cerca">`;
+
+// ---------- viste ----------
+const R={},after={};
+R.dashboard=()=>{
+  const cur=db.contracts.filter(t=>overlaps(t)&&live(t));
+  const contr=sum(cur,seasonShare),cash=sum(cur,t=>seasonShare(t)*(t.cash/((t.cash+t.vik)||1))),vik=contr-cash;
+  const od=openDeals(),wp=sum(od,d=>d.value*d.prob/100),tg=db.target;
+  const due=db.contracts.flatMap(t=>t.inst).filter(i=>days(i.due)<=0),dueAmt=sum(due,i=>i.amount),paid=sum(due.filter(i=>i.paid),i=>i.amount);
+  const tv=sum(db.assets,a=>a.qty*a.price),sv=sum(db.assets,a=>inv(a).sold*a.price);
+  const dels=cur.flatMap(t=>t.dels),dp=dels.length?dels.filter(d=>d.done).length/dels.length:1;
+  const exp=db.contracts.filter(t=>cStatus(t)==='In scadenza').sort((a,b)=>a.end<b.end?-1:1);
+  const over=db.contracts.flatMap(t=>t.inst.filter(i=>!i.paid&&days(i.due)<0).map(i=>({...i,t})));
+  const late=db.acts.filter(a=>!a.done&&days(a.due)<=0).sort((a,b)=>a.due<b.due?-1:1);
+  const dueDels=cur.flatMap(t=>t.dels.filter(d=>!d.done&&days(d.due)<=30).map(d=>({...d,t}))).sort((a,b)=>a.due<b.due?-1:1);
+  const byStage=STAGES.slice(0,4).map(s=>[s,sum(db.deals.filter(d=>d.stage===s),d=>d.value),db.deals.filter(d=>d.stage===s).length]);
+  const mx=Math.max(1,...byStage.map(b=>b[1]));
+  const byType=TYPES.map(ty=>[ty,sum(cur.filter(t=>t.type===ty),seasonShare)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);const mt=Math.max(1,...byType.map(b=>b[1]));
+  const pc=v=>Math.min(100,v/tg*100).toFixed(1)+'%';
+  const gap=tg-contr-wp;
+  return top('Stagione '+SY+'/'+String(SY+1).slice(2)+(contr>=tg?': target raggiunto':`: mancano ${eurK(tg-contr)} al target`),`Aggiornato al ${TODAY.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})} · ricavi commerciali imputati alla stagione`)+
+  `<div class="grid g2"><div class="card hero kpi"><div class="l">Contrattualizzato vs target stagionale</div>
+   <div class="v">${eur(contr)} <span style="font-size:20px;opacity:.8">su ${eur(tg)}</span></div>
+   <div class="tgt"><i style="width:${pc(cash)};background:#fff"></i><i style="width:${pc(vik)};background:#e9b7bf"></i><i style="width:${pc(wp)};background:repeating-linear-gradient(45deg,#ffffff55 0 6px,#ffffff22 6px 12px)"></i></div>
+   <div class="leg"><span style="--c:#fff">Cash ${eurK(cash)}</span><span style="--c:#e9b7bf">Cambio merce ${eurK(vik)}</span><span style="--c:#ffffff66">Pipeline ponderata ${eurK(wp)}</span></div>
+   <div class="s" style="margin-top:10px">${gap>0?`Anche chiudendo la pipeline alle probabilità attuali restano scoperti ${eurK(gap)}: servono nuovi lead.`:'La pipeline ponderata copre il target residuo.'}</div></div>
+   <div class="grid k6" style="grid-template-columns:1fr 1fr">
+   ${kpi('Incassato su scaduto',dueAmt?Math.round(paid/dueAmt*100)+'%':'—',`${eurK(paid)} di ${eurK(dueAmt)}`,paid/dueAmt>=.9?'up':'dn')}
+   ${kpi('Sell-through inventario',Math.round(sv/tv*100)+'%',`${eurK(sv)} venduti su ${eurK(tv)}`)}
+   ${kpi('Contratti in scadenza (90 gg)',exp.length,eurK(sum(exp,t=>t.cash+t.vik))+' da rinnovare',exp.length?'dn':'up')}
+   ${kpi('Deliverables erogati',Math.round(dp*100)+'%',`${dels.filter(d=>d.done).length} di ${dels.length} attività verso gli sponsor`)}</div></div>
+  <div class="grid g2" style="margin-top:14px"><div class="card"><h2>Incassi mensili della stagione</h2><div class="leg" style="margin-bottom:6px"><span style="--c:var(--ok)">Incassato</span><span style="--c:var(--brandT)">Da incassare</span><span style="--c:var(--bad)">Scaduto non pagato</span></div><div class="fig"><svg id="cashfig" role="img" aria-label="Incassi mensili"></svg></div></div>
+   <div class="card"><h2>Pipeline per fase</h2><div class="rows">${byStage.map(([s,v,n])=>`<div class="r"><span>${s} <small class="note">(${n})</small></span><div class="bar"><i style="width:${v/mx*100}%;background:var(--brandT)"></i></div><b>${eurK(v)}</b></div>`).join('')}</div>
+   <h2 style="margin-top:16px">Mix ricavi per tipologia</h2><div class="rows">${byType.map(([s,v])=>`<div class="r"><span>${s}</span><div class="bar"><i style="width:${v/mt*100}%;background:var(--ok)"></i></div><b>${eurK(v)}</b></div>`).join('')}</div></div></div>
+  <div class="grid g3" style="margin-top:14px">
+   ${box('Rinnovi in arrivo',exp.map(t=>`<li data-ct="${t.id}"><div><b>${esc(co(t.companyId).name)}</b><small>${esc(t.title)} · scade ${fd(t.end)}</small></div><span class="chip ${rCls[t.renewal]}">${days(t.end)} gg</span></li>`),'Nessun contratto in scadenza nei prossimi 90 giorni.')}
+   ${box('Rate scadute',over.map(i=>`<li data-ct="${i.t.id}"><div><b>${esc(co(i.t.companyId).name)}</b><small>scaduta il ${fd(i.due)}</small></div><b class="dn">${eur(i.amount)}</b></li>`),'Nessuna rata scaduta.')}
+   ${box('Attività in ritardo e di oggi',late.map(a=>`<li><div><b>${esc(a.subject)}</b><small>${esc(co(a.companyId).name)} · ${esc(a.owner)}</small></div><span class="chip ${days(a.due)<0?'c-bad':'c-warn'}">${days(a.due)<0?-days(a.due)+' gg fa':'oggi'}</span></li>`),'Agenda in ordine.')}
+   ${box('Deliverables entro 30 giorni',dueDels.map(d=>`<li data-ct="${d.t.id}"><div><b>${esc(d.text)}</b><small>${esc(co(d.t.companyId).name)}</small></div><span class="chip ${days(d.due)<0?'c-bad':'c-warn'}">${fd(d.due)}</span></li>`),'Nessuna consegna imminente.')}
+  </div>`};
+const kpi=(l,v,s,c='')=>`<div class="card kpi"><div class="l">${l}</div><div class="v ${c}">${v}</div><div class="s">${s}</div></div>`;
+const box=(t,items,e)=>`<div class="card"><h2>${t}</h2>${items.length?`<ul class="list">${items.slice(0,6).join('')}</ul>`:`<div class="empty">${e}</div>`}</div>`;
+after.dashboard=()=>{const s=$('#cashfig');
+  const ms=[];for(let k=0;k<12;k++){const d=new Date(SY,6+k,1);ms.push({k:`${d.getFullYear()}-${pad(d.getMonth()+1)}`,l:d.toLocaleDateString('it-IT',{month:'short'}),p:0,o:0,x:0})}
+  db.contracts.flatMap(t=>t.inst).forEach(i=>{const m=ms.find(m=>i.due.startsWith(m.k));if(!m)return;if(i.paid)m.p+=i.amount;else if(days(i.due)<0)m.x+=i.amount;else m.o+=i.amount});
+  const draw=()=>{if(!s.isConnected||s.clientWidth<60)return;const W=s.clientWidth,H=s.clientHeight,pl=W<520?8:52,pb=26,pt=8,mx=Math.max(1,...ms.map(m=>m.p+m.o+m.x));
+   const bw=(W-pl-8)/12,y=v=>(H-pb-pt)*v/mx;let g='';
+   if(W>=520)for(let t=0;t<=4;t++){const v=mx*t/4,yy=H-pb-y(v);g+=`<line x1="${pl}" x2="${W}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--mut)">${eurK(v).replace('€ ','')}</text>`}
+   ms.forEach((m,i)=>{const x=pl+i*bw+bw*.18,w=bw*.64;let b=H-pb;
+    [[m.p,'var(--ok)'],[m.x,'var(--bad)'],[m.o,'var(--brandT)']].forEach(([v,c])=>{if(!v)return;const h=y(v);b-=h;g+=`<rect x="${x}" y="${b}" width="${w}" height="${Math.max(0,h-1)}" rx="2" fill="${c}"><title>${m.l}: ${eur(v)}</title></rect>`});
+    g+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mut)">${W<520?m.l[0]:m.l}</text>`});
+   s.innerHTML=g};
+  const ro=new ResizeObserver(draw);ro.observe(s)};
+
+R.pipeline=()=>{
+  const ds=db.deals.filter(d=>(!filt.type||d.type===filt.type)&&(!filt.owner||d.owner===filt.owner)&&(!q||(d.title+co(d.companyId).name).toLowerCase().includes(q.toLowerCase())));
+  const od=ds.filter(d=>d.stage!=='Vinto'&&d.stage!=='Perso');
+  return top('Pipeline: '+eurK(sum(od,d=>d.value))+' aperti, '+eurK(sum(od,d=>d.value*d.prob/100))+' ponderati','Trascina le card tra le fasi. Spostando un deal su “Vinto” puoi generare il contratto.',
+   search('Cerca deal o azienda')+sel('ftype',TYPES,filt.type,'Tutte le tipologie')+sel('fown',OWNERS,filt.owner,'Tutti i commerciali')+`<button class="btn p" data-new="deal">+ Opportunità</button>`)+
+  `<div class="kan">${STAGES.map(s=>{const it=ds.filter(d=>d.stage===s);return `<section class="col" data-stage="${s}"><header><b>${s}</b><small>${it.length} · ${eurK(sum(it,d=>d.value))}</small></header>
+   ${it.map(d=>`<div class="deal" draggable="true" data-deal="${d.id}"><div class="t">${esc(d.title)}</div><div class="note">${esc(co(d.companyId).name)}</div>
+   <div class="m"><span class="chip">${esc(d.type)}</span><span class="v">${eur(d.value)}</span></div><div class="m"><span>${esc(d.owner)}</span><span>${d.prob}% · ${fd(d.close)}</span></div>
+   <div class="m mv">${s!==STAGES[0]?`<button class="btn s" data-mv="${d.id}:-1" aria-label="Fase precedente">◀</button>`:'<span></span>'}${s!==STAGES.at(-1)?`<button class="btn s" data-mv="${d.id}:1" aria-label="Fase successiva">▶</button>`:''}</div></div>`).join('')||'<div class="empty">Nessun deal</div>'}</section>`}).join('')}</div>`};
+after.pipeline=()=>{
+  document.querySelectorAll('.deal').forEach(el=>el.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',el.dataset.deal)));
+  document.querySelectorAll('.col').forEach(c=>{c.addEventListener('dragover',e=>{e.preventDefault();c.classList.add('drag')});c.addEventListener('dragleave',()=>c.classList.remove('drag'));
+   c.addEventListener('drop',e=>{e.preventDefault();c.classList.remove('drag');moveDeal(e.dataTransfer.getData('text/plain'),c.dataset.stage)})})};
+function moveDeal(id,stage){const d=db.deals.find(x=>x.id===id);if(!d||d.stage===stage)return;d.stage=stage;d.prob=PROB[stage];save();render();
+  if(stage==='Vinto'&&!db.contracts.some(t=>t.dealId===d.id))confirmBox(`Deal vinto: ${d.title}`,`Vuoi generare il contratto per ${co(d.companyId).name}? Verrà creato con gli asset del deal e 2 rate.`,'Genera contratto',()=>{
+   const isV=d.type==='Cambio merce',cash=isV?0:d.value,vik=isV?d.value:0,st=add(0),en=S1;
+   const t={id:uid('t'),dealId:d.id,companyId:d.companyId,title:d.title,type:d.type,start:st,end:en,cash,vik,assets:d.assets.slice(),renewal:'Non dovuto',notes:'',
+    inst:cash?[{id:uid('i'),due:add(30),amount:Math.round(cash/2),paid:false},{id:uid('i'),due:add(150),amount:cash-Math.round(cash/2),paid:false}]:[],dels:d.assets.map(x=>({id:uid('d'),text:`${as(x.a).name} ×${x.q}`,due:en,done:false}))};
+   db.contracts.push(t);const c=co(d.companyId);if(c.status!=='Cliente')c.status='Cliente';save();toast('Contratto creato');view='contratti';render();openContract(t.id)})}
+
+R.aziende=()=>{
+  const L=db.companies.filter(c=>(!filt.status||c.status===filt.status)&&(!filt.sector||c.sector===filt.sector)&&(!q||(c.name+c.city).toLowerCase().includes(q.toLowerCase())));
+  return top('Aziende','Database di clienti, prospect ed ex sponsor con valore contrattuale e pipeline aperta.',search('Cerca azienda o città')+sel('fst',['Cliente','Prospect','Ex cliente'],filt.status,'Tutti gli stati')+sel('fsec',SECTORS,filt.sector,'Tutti i settori')+`<button class="btn p" data-new="company">+ Azienda</button>`)+
+  `<div class="card scroll"><table class="stack"><thead><tr><th>Azienda</th><th>Settore</th><th>Città</th><th>Stato</th><th>Livello</th><th class="n">Contratti attivi</th><th class="n">Pipeline</th><th>Referente</th></tr></thead><tbody>
+  ${L.map(c=>{const cv=sum(db.contracts.filter(t=>t.companyId===c.id&&live(t)),t=>t.cash+t.vik),pv=sum(openDeals().filter(d=>d.companyId===c.id),d=>d.value);
+   return `<tr data-co="${c.id}"><td><b>${esc(c.name)}</b></td><td>${esc(c.sector)}</td><td>${esc(c.city)}</td><td><span class="chip ${c.status==='Cliente'?'c-ok':c.status==='Prospect'?'c-br':''}">${esc(c.status)}</span></td><td>${esc(c.tier||'—')}</td><td class="n">${cv?eur(cv):'—'}</td><td class="n">${pv?eur(pv):'—'}</td><td>${esc(c.owner)}</td></tr>`}).join('')||'<tr><td colspan="8" class="empty">Nessuna azienda trovata.</td></tr>'}</tbody></table></div>`};
+
+R.contatti=()=>{const L=db.contacts.filter(k=>!q||(k.name+k.role+co(k.companyId).name+k.email).toLowerCase().includes(q.toLowerCase())).filter(k=>!filt.dec||k.decision===filt.dec);
+  return top('Contatti',`${db.contacts.length} persone nelle aziende partner e prospect.`,search('Cerca nome, ruolo, azienda')+sel('fdec',['Decisore','Influencer','Operativo'],filt.dec,'Tutti i ruoli')+`<button class="btn p" data-new="contact">+ Contatto</button>`)+
+  `<div class="card scroll"><table class="stack"><thead><tr><th>Nome</th><th>Azienda</th><th>Ruolo</th><th>Peso</th><th>Email</th><th>Telefono</th><th>Ultimo contatto</th></tr></thead><tbody>
+  ${L.map(k=>`<tr data-k="${k.id}"><td><b>${esc(k.name)}</b></td><td>${esc(co(k.companyId).name)}</td><td>${esc(k.role)}</td><td><span class="chip ${k.decision==='Decisore'?'c-br':''}">${esc(k.decision)}</span></td><td>${esc(k.email)}</td><td style="white-space:nowrap">${esc(k.phone)}</td><td>${fd(k.last)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">Nessun contatto.</td></tr>'}</tbody></table></div>`};
+
+R.contratti=()=>{const L=db.contracts.filter(t=>(!filt.st||cStatus(t)===filt.st)&&(!filt.ty||t.type===filt.ty)&&(!q||(t.title+co(t.companyId).name).toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>a.end<b.end?-1:1);
+  const act=db.contracts.filter(live);
+  return top('Contratti',`${act.length} attivi · ${eur(sum(act,t=>t.cash))} cash + ${eur(sum(act,t=>t.vik))} in cambio merce (valore totale contratti).`,search('Cerca contratto o azienda')+sel('fcst',['Attivo','In scadenza','Futuro','Scaduto'],filt.st,'Tutti gli stati')+sel('fcty',TYPES,filt.ty,'Tutte le tipologie')+`<button class="btn p" data-new="contract">+ Contratto</button>`)+
+  `<div class="card scroll"><table class="stack"><thead><tr><th>Sponsor</th><th>Contratto</th><th>Stato</th><th>Periodo</th><th class="n">Cash</th><th class="n">Merce</th><th>Incassato</th><th>Deliverables</th><th>Rinnovo</th></tr></thead><tbody>
+  ${L.map(t=>{const s=cStatus(t),pp=paidPct(t),dp=delPct(t);return `<tr data-ct="${t.id}"><td><b>${esc(co(t.companyId).name)}</b></td><td>${esc(t.title)}<div class="note">${esc(t.type)}</div></td><td><span class="chip ${sCls[s]}">${s}</span></td><td style="white-space:nowrap">${fd(t.start)} → ${fd(t.end)}</td><td class="n">${eur(t.cash)}</td><td class="n">${eur(t.vik)}</td>
+   <td>${meter(pp,'var(--ok)')}</td><td>${meter(dp,'var(--brandT)')}</td><td><span class="chip ${rCls[t.renewal]}">${esc(t.renewal)}</span></td></tr>`}).join('')||'<tr><td colspan="9" class="empty">Nessun contratto.</td></tr>'}</tbody></table></div>`};
+const meter=(p,c)=>`<div style="display:flex;gap:8px;align-items:center;min-width:110px"><div class="bar" style="flex:1"><i style="width:${p*100}%;background:${c}"></i></div><small>${Math.round(p*100)}%</small></div>`;
+
+R.inventario=()=>{const L=db.assets.filter(a=>(!filt.cat||a.cat===filt.cat)&&(!q||a.name.toLowerCase().includes(q.toLowerCase())));
+  const tv=sum(db.assets,a=>a.qty*a.price),sv=sum(db.assets,a=>inv(a).sold*a.price),ov=sum(db.assets,a=>inv(a).opt*a.price);
+  return top(`Inventario: ${Math.round(sv/tv*100)}% venduto`,`Rate card della stagione. Valore listino ${eur(tv)} · venduto ${eur(sv)} · opzionato in trattativa ${eur(ov)}.`,search('Cerca asset')+sel('fcat',ACATS,filt.cat,'Tutte le categorie')+`<button class="btn p" data-new="asset">+ Asset</button>`)+
+  `<div class="card scroll"><table class="stack"><thead><tr><th>Asset</th><th>Categoria</th><th class="n">Quantità</th><th>Occupazione</th><th class="n">Venduti</th><th class="n">Opzionati</th><th class="n">Disponibili</th><th class="n">Listino</th><th class="n">Valore libero</th></tr></thead><tbody>
+  ${L.map(a=>{const v=inv(a),w=x=>(x/a.qty*100)+'%';return `<tr data-as="${a.id}"><td><b>${esc(a.name)}</b><div class="note">per ${esc(a.unit)}</div></td><td>${esc(a.cat)}</td><td class="n">${a.qty}</td>
+  <td><div class="bar" style="min-width:120px"><i style="width:${w(Math.min(v.sold,a.qty))};background:var(--brandT)"></i><i style="width:${w(Math.min(v.opt,a.qty-Math.min(v.sold,a.qty)))};background:var(--warn)"></i></div></td>
+  <td class="n">${v.sold}</td><td class="n">${v.opt}</td><td class="n ${v.free?'':'dn'}">${v.free}${v.sold+v.opt>a.qty?' ⚠':''}</td><td class="n">${eur(a.price)}</td><td class="n">${eur(v.free*a.price)}</td></tr>`}).join('')}</tbody></table>
+  <p class="note">Barra: granata = venduto con contratto attivo, arancio = opzionato da deal in Proposta/Negoziazione. ⚠ = sovra-allocato.</p></div>`};
+
+R.attivita=()=>{const L=db.acts.filter(a=>(!filt.own||a.owner===filt.own)&&(!q||(a.subject+co(a.companyId).name).toLowerCase().includes(q.toLowerCase())));
+  const g=[['In ritardo',L.filter(a=>!a.done&&days(a.due)<0)],['Oggi',L.filter(a=>!a.done&&days(a.due)===0)],['Prossime',L.filter(a=>!a.done&&days(a.due)>0)],['Completate',L.filter(a=>a.done)]];
+  return top('Attività','Chiamate, meeting, email e task del team commerciale.',search('Cerca attività')+sel('faown',OWNERS,filt.own,'Tutto il team')+`<button class="btn p" data-new="act">+ Attività</button>`)+
+  `<div class="grid g3">${g.map(([t,l])=>`<div class="card"><h2>${t} <small class="note">${l.length}</small></h2>${l.length?l.sort((a,b)=>a.due<b.due?-1:1).map(a=>`<label class="chk ${a.done?'done':''}"><input type="checkbox" data-done="${a.id}" ${a.done?'checked':''}><span style="flex:1"><b>${esc(a.subject)}</b><small class="note" style="display:block">${esc(a.type)} · ${esc(co(a.companyId).name)} · ${esc(a.owner)}</small></span><small>${fd(a.due)}</small><button class="btn s" data-eact="${a.id}" aria-label="Modifica">✎</button></label>`).join(''):'<div class="empty">Niente qui.</div>'}</div>`).join('')}</div>`};
+
+R.analisi=()=>top('Analisi dei CRM commerciali per club di calcio','Cosa offre il mercato per vendere spazi, sponsorizzazioni, partnership e cambi merce, e cosa copre questa POC.')+
+ `<div class="grid g3"><div class="card"><h2>Piattaforme verticali di sponsorship</h2><p><b>KORE Software</b> (Two Circles dal 2024), <b>SponsorCX</b>, <b>wehave</b>, <b>SportsRM</b>.</p><p>Inventario asset, deal builder, ciclo di vita del contratto, fulfillment con prova di erogazione, ROI per lo sponsor. Prezzi su richiesta, orientate a club professionistici.</p></div>
+ <div class="card"><h2>CRM generalisti adattati</h2><p><b>Salesforce</b> (Inter, SSC Napoli), <b>Dynamics</b>, <b>HubSpot</b>, <b>Zoho</b>, <b>Pipedrive</b> (Lech Poznań), <b>monday</b>.</p><p>Ottimi su pipeline e anagrafiche; inventario, cambi merce e deliverables vanno costruiti su misura.</p></div>
+ <div class="card"><h2>Gestionali sportivi italiani</h2><p><b>Golee</b>, <b>TeamSystem</b> CRM/Sport.</p><p>Forti su segreteria, tesseramento e quote; il modulo sponsor è leggero, senza inventario né fulfillment strutturato.</p><p><b>Data</b>: SponsorUnited, Relo Metrics per intelligence di mercato e valutazione media.</p></div></div>
+ <div class="card scroll" style="margin-top:14px"><h2>Matrice funzionale</h2><table><thead><tr><th>Funzione</th><th>Verticali</th><th>CRM generalisti</th><th>Gestionali IT</th><th>Questa POC</th></tr></thead><tbody>
+ ${[['Anagrafica aziende e contatti','●','●','●','●'],['Pipeline a fasi con probabilità','●','●','○','●'],['Inventario asset / rate card','●','◐','—','●'],['Venduto / opzionato / disponibile','●','—','—','●'],['Cambio merce (value-in-kind)','●','◐','—','●'],['Contratti, rate e incassi','●','◐','◐','●'],['Deliverables / fulfillment','●','◐','—','●'],['Allarmi rinnovo','●','●','—','●'],['Dashboard target stagionale','●','●','○','●'],['Prova di erogazione (foto/video) e report ROI','●','◐','—','prossimo step']].map(r=>`<tr style="cursor:default"><td>${r[0]}</td>${r.slice(1).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}
+ </tbody></table><p class="note">● completo · ◐ con personalizzazioni · ○ base · — assente. Valutazione indicativa da materiale pubblico dei fornitori.</p></div>
+ <div class="card" style="margin-top:14px"><h2>Prossimi passi suggeriti</h2><ul><li>Backend condiviso multiutente con ruoli (commerciale, amministrazione, direzione).</li><li>Proposte PDF generate dal deal builder con listino e sconti.</li><li>Upload della prova di erogazione e report di fine stagione per lo sponsor.</li><li>Integrazione fatturazione elettronica (SDI) e calendario.</li><li>Portale sponsor in sola lettura per fulfillment e asset.</li></ul>
+ <p class="note">Fonti: <a href="https://www.g2.com/products/kore-kore-software">KORE su G2</a> · <a href="https://www.sourceforge.net/software/compare/MVP-Index-vs-SponsorCX">SponsorCX</a> · <a href="https://www.gartner.com/reviews/market/sponsorship-management-platforms">Gartner</a> · <a href="https://www.salesforce.com/eu/customer-success-stories/FC-Internazionale/?bc=WA">Inter / Salesforce</a> · <a href="https://www.vargroup.com/Case-Histories/SSC-Napoli-Calcio">SSC Napoli / Var Group</a> · <a href="https://www.pipedrive.com/en/blog/crms-for-sports-clubs">Pipedrive</a> · <a href="https://www.ilgiorno.it/economia/golee-aa4437b6">Golee</a> · <a href="https://www.teamsystem.com/aziende/teamsystem-enterprise-crm/">TeamSystem</a> · <a href="https://www.optimy.com/blog-optimy/sponsorship-management-software">Optimy</a></p></div>`;
+
+R.dati=()=>top('Dati','I dati vivono in questo browser. Esporta per salvarli o condividerli, importa per ripristinarli.')+
+ `<div class="grid g3"><div class="card"><h2>Target stagionale</h2><label class="note">Obiettivo ricavi commerciali (€)<br><input id="tgt" type="number" value="${db.target}" style="width:100%"></label><div class="row"><button class="btn p" id="savetgt">Salva target</button></div></div>
+ <div class="card"><h2>Esporta</h2><p class="note">Copia il JSON completo (aziende, contatti, deal, contratti, asset, attività).</p><div class="row"><button class="btn p" id="copy">Copia JSON</button></div></div>
+ <div class="card"><h2>Ripristina demo</h2><p class="note">Sostituisce tutti i dati con l’esempio di partenza.</p><div class="row"><button class="btn d" id="reset">Ripristina dati demo</button></div></div></div>
+ <div class="card" style="margin-top:14px"><h2>Importa</h2><textarea id="imp" placeholder="Incolla qui un JSON esportato"></textarea><div class="row"><button class="btn p" id="doimp">Importa</button></div></div>
+ <p class="note">I nomi di club, aziende e persone sono di esempio.</p>`;
+after.dati=()=>{$('#savetgt').onclick=()=>{db.target=+$('#tgt').value||0;save();toast('Target aggiornato')};
+ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(db,null,1));toast('JSON copiato')}catch(e){$('#imp').value=JSON.stringify(db,null,1);toast('Copia bloccata: il JSON è nel riquadro sotto')}};
+ $('#reset').onclick=()=>confirmBox('Ripristinare i dati demo?','Le modifiche fatte andranno perse.','Ripristina',()=>{db=seed();save();render();toast('Dati demo ripristinati')});
+ $('#doimp').onclick=()=>{try{const d=JSON.parse($('#imp').value);if(!d.companies||!d.contracts)throw 0;db=d;save();render();toast('Dati importati')}catch(e){toast('JSON non valido')}}};
+
+// ---------- form generici ----------
+const F={
+ company:[['name','Ragione sociale'],['sector','Settore','sel',SECTORS],['city','Città'],['status','Stato','sel',['Prospect','Cliente','Ex cliente']],['tier','Livello partnership','sel',['',...TIERS]],['owner','Commerciale','sel',OWNERS],['web','Sito web'],['notes','Note','area']],
+ contact:[['name','Nome e cognome'],['companyId','Azienda','co'],['role','Ruolo'],['decision','Peso decisionale','sel',['Decisore','Influencer','Operativo']],['email','Email'],['phone','Telefono'],['last','Ultimo contatto','date']],
+ deal:[['title','Titolo opportunità'],['companyId','Azienda','co'],['type','Tipologia','sel',TYPES],['stage','Fase','sel',STAGES],['value','Valore (€)','num'],['prob','Probabilità %','num'],['close','Chiusura prevista','date'],['owner','Commerciale','sel',OWNERS],['assets','Asset (uno per riga: id×quantità)','assets'],['notes','Note','area']],
+ contract:[['title','Titolo'],['companyId','Sponsor','co'],['type','Tipologia','sel',TYPES],['renewal','Stato rinnovo','sel',['Non dovuto','Da rinnovare','In trattativa','Rinnovato','Non rinnova']],['start','Inizio','date'],['end','Fine','date'],['cash','Valore cash (€)','num'],['vik','Valore cambio merce (€)','num'],['nInst','Numero rate (solo nuovi)','num'],['assets','Asset (uno per riga: id×quantità)','assets'],['notes','Note','area']],
+ asset:[['name','Nome asset'],['cat','Categoria','sel',ACATS],['unit','Unità di vendita'],['qty','Quantità a stagione','num'],['price','Prezzo di listino (€)','num']],
+ act:[['subject','Oggetto'],['companyId','Azienda','co'],['type','Tipo','sel',['Chiamata','Email','Meeting','Task']],['due','Scadenza','date'],['owner','Assegnata a','sel',OWNERS]]};
+const COL={company:'companies',contact:'contacts',deal:'deals',contract:'contracts',asset:'assets',act:'acts'};
+const TIT={company:'azienda',contact:'contatto',deal:'opportunità',contract:'contratto',asset:'asset',act:'attività'};
+function field([k,l,t,o],v){const id='f_'+k,full=t==='area'||t==='assets'?'w':'';
+ let inp;if(t==='sel')inp=`<select id="${id}">${o.map(x=>`<option ${x===v?'selected':''} value="${esc(x)}">${esc(x||'—')}</option>`).join('')}</select>`;
+ else if(t==='co')inp=`<select id="${id}">${db.companies.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.id}" ${c.id===v?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`;
+ else if(t==='area')inp=`<textarea id="${id}">${esc(v)}</textarea>`;
+ else if(t==='assets')inp=`<textarea id="${id}" placeholder="a4×2">${esc((v||[]).map(x=>`${x.a}×${x.q}`).join('\n'))}</textarea><small>Codici: ${db.assets.map(a=>`${a.id} ${esc(a.name)}`).join(' · ')}</small>`;
+ else inp=`<input id="${id}" type="${t==='num'?'number':t==='date'?'date':'text'}" value="${esc(v)}">`;
+ return `<label class="${full}">${l}${inp}</label>`}
+function openForm(kind,id,preset={}){const list=db[COL[kind]],it=id?list.find(x=>x.id===id):{...defaults(kind),...preset};
+ $('#modal').innerHTML=`<h2>${id?'Modifica':'Nuovo'} ${TIT[kind]}</h2><form class="form" id="frm">${F[kind].filter(f=>!(id&&f[0]==='nInst')).map(f=>field(f,it[f[0]])).join('')}</form>
+  <div class="row">${id?`<button class="btn d" id="fdel" style="margin-right:auto">Elimina</button>`:''}<button class="btn" id="fcancel">Annulla</button><button class="btn p" id="fsave">Salva</button></div>`;
+ showModal();$('#f_'+F[kind][0][0]).focus();
+ $('#fcancel').onclick=closeModal;
+ $('#fsave').onclick=()=>{const o=id?it:{id:uid(kind[0]),...it};
+  for(const [k,,t] of F[kind]){const el=$('#f_'+k);if(!el)continue;let v=el.value;if(t==='num')v=+v||0;
+   if(t==='assets')v=v.split(/\n+/).map(s=>s.trim().match(/^(a\w+)\s*[×x*]\s*(\d+)$/i)).filter(m=>m&&db.assets.some(a=>a.id===m[1])).map(m=>({a:m[1],q:+m[2]}));o[k]=v}
+  if(!o[F[kind][0][0]]){toast('Compila il campo obbligatorio');return}
+  if(kind==='contract'&&!id){const n=Math.max(0,o.nInst|0);o.inst=[];for(let i=0;i<n;i++){const d=P(o.start);d.setMonth(d.getMonth()+Math.round(i*12/n));o.inst.push({id:uid('i'),due:iso(d),amount:Math.round(o.cash/n),paid:false})}o.dels=[];delete o.nInst}
+  if(kind==='deal'&&o.stage!==(id?list.find(x=>x.id===id).stage:'')&&!id)o.prob=o.prob||PROB[o.stage];
+  if(!id)list.push(o);save();closeModal();refresh();toast('Salvato')};
+ if(id)$('#fdel').onclick=()=>{const i=list.indexOf(it);list.splice(i,1);save();closeModal();closeDrawer();render();toast(`${TIT[kind]} eliminata`,()=>{list.splice(i,0,it);save();render()})}}
+function defaults(k){return {company:{status:'Prospect',sector:SECTORS[0],owner:OWNERS[0],tier:''},contact:{decision:'Decisore',last:iso(TODAY),companyId:db.companies[0]?.id},
+ deal:{type:TYPES[0],stage:'Lead',prob:10,value:0,close:add(30),owner:OWNERS[0],assets:[],companyId:db.companies[0]?.id,created:iso(TODAY)},
+ contract:{type:TYPES[0],renewal:'Non dovuto',start:iso(TODAY),end:S1,cash:0,vik:0,nInst:2,assets:[],companyId:db.companies[0]?.id},asset:{cat:ACATS[0],unit:'unità',qty:1,price:0},
+ act:{type:'Chiamata',due:iso(TODAY),owner:OWNERS[0],done:false,companyId:db.companies[0]?.id}}[k]}
+function confirmBox(t,m,ok,fn){$('#modal').innerHTML=`<h2>${esc(t)}</h2><p>${esc(m)}</p><div class="row"><button class="btn" id="fcancel">Annulla</button><button class="btn p" id="fok">${esc(ok)}</button></div>`;showModal();$('#fcancel').onclick=closeModal;$('#fok').onclick=()=>{closeModal();fn()}}
+const showModal=()=>{$('#modal').classList.add('on');$('#ov').classList.add('on')};
+const closeModal=()=>{$('#modal').classList.remove('on');if(!$('#drawer').classList.contains('on'))$('#ov').classList.remove('on')};
+const closeDrawer=()=>{$('#drawer').classList.remove('on');$('#ov').classList.remove('on');openDr=null};
+let openDr=null;const refresh=()=>{render();if(openDr)openDr()};
+
+// ---------- schede ----------
+function openCompany(id){const c=db.companies.find(x=>x.id===id);if(!c)return;openDr=()=>openCompany(id);
+ const K=db.contacts.filter(k=>k.companyId===id),D=db.deals.filter(d=>d.companyId===id),T=db.contracts.filter(t=>t.companyId===id),V=db.acts.filter(a=>a.companyId===id);
+ $('#drawer').innerHTML=`<div class="top"><div><h1>${esc(c.name)}</h1><p>${esc(c.sector)} · ${esc(c.city)} · ${esc(c.web)}</p></div><div class="tools"><button class="btn" data-edit="company:${id}">Modifica</button><button class="btn" id="dclose" aria-label="Chiudi">✕</button></div></div>
+ <div class="meta"><div><small>Stato</small>${esc(c.status)}</div><div><small>Livello</small>${esc(c.tier||'—')}</div><div><small>Valore contratti</small>${eur(sum(T,t=>t.cash+t.vik))}</div><div><small>Pipeline aperta</small>${eur(sum(D.filter(d=>d.stage!=='Vinto'&&d.stage!=='Perso'),d=>d.value))}</div><div><small>Commerciale</small>${esc(c.owner)}</div></div>
+ ${c.notes?`<p>${esc(c.notes)}</p>`:''}
+ <div class="sec"><h3>Contatti <button class="btn s" data-new="contact" data-co="${id}">+ Aggiungi</button></h3><ul class="list">${K.map(k=>`<li data-k="${k.id}"><div><b>${esc(k.name)}</b><small>${esc(k.role)} · ${esc(k.email)} · ${esc(k.phone)}</small></div><span class="chip">${esc(k.decision)}</span></li>`).join('')||'<li class="empty">Nessun contatto</li>'}</ul></div>
+ <div class="sec"><h3>Opportunità <button class="btn s" data-new="deal" data-co="${id}">+ Aggiungi</button></h3><ul class="list">${D.map(d=>`<li data-deal="${d.id}"><div><b>${esc(d.title)}</b><small>${esc(d.type)} · chiusura ${fd(d.close)}</small></div><span><span class="chip">${d.stage}</span> ${eur(d.value)}</span></li>`).join('')||'<li class="empty">Nessuna opportunità</li>'}</ul></div>
+ <div class="sec"><h3>Contratti <button class="btn s" data-new="contract" data-co="${id}">+ Aggiungi</button></h3><ul class="list">${T.map(t=>`<li data-ct="${t.id}"><div><b>${esc(t.title)}</b><small>${fd(t.start)} → ${fd(t.end)}</small></div><span><span class="chip ${sCls[cStatus(t)]}">${cStatus(t)}</span> ${eur(t.cash+t.vik)}</span></li>`).join('')||'<li class="empty">Nessun contratto</li>'}</ul></div>
+ <div class="sec"><h3>Attività <button class="btn s" data-new="act" data-co="${id}">+ Aggiungi</button></h3>${V.sort((a,b)=>a.due<b.due?1:-1).map(a=>`<label class="chk ${a.done?'done':''}"><input type="checkbox" data-done="${a.id}" ${a.done?'checked':''}><span style="flex:1">${esc(a.type)}: ${esc(a.subject)}</span><small>${fd(a.due)}</small></label>`).join('')||'<div class="empty">Nessuna attività</div>'}</div>`;
+ showDrawer()}
+function openContract(id){const t=db.contracts.find(x=>x.id===id);if(!t)return;openDr=()=>openContract(id);const s=cStatus(t);
+ const tot=sum(t.inst,i=>i.amount),pd=sum(t.inst.filter(i=>i.paid),i=>i.amount);
+ $('#drawer').innerHTML=`<div class="top"><div><h1>${esc(t.title)}</h1><p><a href="#" data-co="${t.companyId}">${esc(co(t.companyId).name)}</a> · ${esc(t.type)}</p></div><div class="tools"><button class="btn" data-edit="contract:${id}">Modifica</button><button class="btn" id="dclose" aria-label="Chiudi">✕</button></div></div>
+ <div class="meta"><div><small>Stato</small><span class="chip ${sCls[s]}">${s}</span></div><div><small>Periodo</small>${fd(t.start)} → ${fd(t.end)}</div><div><small>Cash</small>${eur(t.cash)}</div><div><small>Cambio merce</small>${eur(t.vik)}</div>
+ <div><small>Giorni alla scadenza</small>${days(t.end)}</div><div><small>Rinnovo</small><select id="ren" style="width:100%;min-height:34px;padding:4px">${['Non dovuto','Da rinnovare','In trattativa','Rinnovato','Non rinnova'].map(r=>`<option ${r===t.renewal?'selected':''}>${r}</option>`).join('')}</select></div></div>
+ ${s==='In scadenza'&&!['Rinnovato','Non rinnova'].includes(t.renewal)?`<div class="card" style="margin-top:12px;border-color:var(--warn)"><b>Rinnovo da gestire:</b> scade tra ${days(t.end)} giorni. <button class="btn s" id="mkren">Crea opportunità di rinnovo</button></div>`:''}
+ <div class="sec"><h3>Asset inclusi</h3><ul class="list">${t.assets.map(x=>`<li><span>${esc(as(x.a).name)}</span><span>× ${x.q} <small class="note" style="display:inline">listino ${eur(as(x.a).price*x.q)}</small></span></li>`).join('')||'<li class="empty">Nessun asset collegato</li>'}</ul></div>
+ <div class="sec"><h3>Piano rate · incassato ${eur(pd)} di ${eur(tot)} <button class="btn s" id="addi">+ Rata</button></h3>${t.inst.map(i=>{const late=!i.paid&&days(i.due)<0;return `<label class="chk ${i.paid?'done':''}"><input type="checkbox" data-paid="${i.id}" ${i.paid?'checked':''}><span style="flex:1">Rata del ${fd(i.due)} ${late?'<span class="chip c-bad">scaduta</span>':''}</span><b>${eur(i.amount)}</b></label>`}).join('')||'<div class="empty">Contratto solo in cambio merce: nessuna rata.</div>'}</div>
+ <div class="sec"><h3>Deliverables verso lo sponsor · ${Math.round(delPct(t)*100)}%</h3>${t.dels.map(d=>`<label class="chk ${d.done?'done':''}"><input type="checkbox" data-del="${d.id}" ${d.done?'checked':''}><span style="flex:1">${esc(d.text)}</span><small class="${!d.done&&days(d.due)<0?'dn':''}">${fd(d.due)}</small></label>`).join('')||'<div class="empty">Nessun deliverable.</div>'}
+ <form id="adddel" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="dtx" placeholder="Nuovo deliverable" style="flex:2"><input id="ddt" type="date" value="${add(30)}" style="flex:1"><button class="btn">Aggiungi</button></form></div>
+ ${t.notes?`<div class="sec"><h3>Note</h3><p>${esc(t.notes)}</p></div>`:''}`;
+ showDrawer();
+ $('#ren').onchange=e=>{t.renewal=e.target.value;save();refresh()};
+ $('#addi').onclick=()=>{const last=t.inst.at(-1);t.inst.push({id:uid('i'),due:last?add(days(last.due)+30):add(30),amount:last?last.amount:0,paid:false});save();refresh()};
+ $('#adddel').onsubmit=e=>{e.preventDefault();const x=$('#dtx').value.trim();if(!x)return;t.dels.push({id:uid('d'),text:x,due:$('#ddt').value||add(30),done:false});save();refresh()};
+ const mk=$('#mkren');if(mk)mk.onclick=()=>{db.deals.push({id:uid('d'),companyId:t.companyId,contactId:'',title:'Rinnovo: '+t.title,type:t.type,stage:'Qualificato',value:t.cash+t.vik,prob:PROB.Qualificato,close:t.end,owner:co(t.companyId).owner||OWNERS[0],assets:t.assets.slice(),notes:'',created:iso(TODAY)});t.renewal='In trattativa';save();refresh();toast('Opportunità di rinnovo creata in pipeline')}}
+const showDrawer=()=>{$('#drawer').classList.add('on');$('#ov').classList.add('on');$('#drawer').scrollTop=0};
+
+// ---------- toast ----------
+let tt;function toast(m,undo){$('#tmsg').textContent=m;const b=$('#tundo');b.style.display=undo?'':'none';b.onclick=()=>{undo();$('#toast').classList.remove('on')};$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),undo?6000:2500)}
+
+// ---------- eventi delegati ----------
+document.addEventListener('click',e=>{const el=e.target.closest('[data-v],[data-new],[data-edit],[data-co],[data-ct],[data-deal],[data-k],[data-as],[data-eact],[data-mv],#dclose,#ov,#burger');if(!el)return;
+ if(el.matches('input,select,textarea,label'))return;
+ if(el.id==='burger')return $('#side').classList.toggle('on');
+ if(el.id==='dclose')return closeDrawer();
+ if(el.id==='ov'){if($('#modal').classList.contains('on'))closeModal();else closeDrawer();return}
+ const d=el.dataset;
+ if(d.v)return go(d.v);
+ if(d.new){e.preventDefault();return openForm(d.new,null,d.co?{companyId:d.co}:{})}
+ if(d.edit){const [k,i]=d.edit.split(':');return openForm(k,i)}
+ if(d.mv){const [i,k]=d.mv.split(':'),dd=db.deals.find(x=>x.id===i);return moveDeal(i,STAGES[STAGES.indexOf(dd.stage)+(+k)])}
+ if(d.eact){e.preventDefault();return openForm('act',d.eact)}
+ if(el.classList.contains('deal')||(d.deal&&el.tagName==='LI'))return openForm('deal',d.deal);
+ if(d.ct)return openContract(d.ct);
+ if(d.co){e.preventDefault();return openCompany(d.co)}
+ if(d.k)return openForm('contact',d.k);
+ if(d.as)return openForm('asset',d.as)});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+ if(d.done){const a=db.acts.find(x=>x.id===d.done);a.done=t.checked;save();refresh();return}
+ if(d.paid){for(const c of db.contracts){const i=c.inst.find(x=>x.id===d.paid);if(i){i.paid=t.checked}}save();refresh();return}
+ if(d.del){for(const c of db.contracts){const x=c.dels.find(x=>x.id===d.del);if(x)x.done=t.checked}save();refresh();return}
+ const map={ftype:'type',fown:'owner',fst:'status',fsec:'sector',fdec:'dec',fcst:'st',fcty:'ty',fcat:'cat',faown:'own'};
+ if(map[t.id]){filt[map[t.id]]=t.value;render()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;const pos=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#modal').classList.contains('on'))closeModal();else closeDrawer()}});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+go(location.hash.slice(1)||'dashboard');
+}
+</script>
+</body>
+</html>
