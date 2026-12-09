@@ -5,14 +5,16 @@ POC di un gestionale **commerciale** per società di calcio: sponsorizzazioni, v
 Apri `index.html` in un browser: nessuna installazione, nessun server. I dati demo sono generati rispetto alla data odierna e salvati nel `localStorage` del browser.
 
 ## Moduli
-- **Dashboard** – contrattualizzato vs target stagionale (cash, cambio merce, pipeline ponderata), incassato su scaduto, sell-through inventario, scadenze, deliverables, incassi mensili, pipeline per fase, mix ricavi, liste di allarme.
-- **Pipeline** – kanban Lead → Qualificato → Proposta → Negoziazione → Vinto/Perso, drag & drop o frecce, filtri; un deal vinto genera il contratto.
-- **Aziende** – database clienti/prospect con scheda 360° (contatti, opportunità, contratti, attività).
+- **Home** – obiettivo stagione (denaro, cambio merce, pipeline probabile), 4 indicatori chiave e una lista unica "Da fare" (attività, rate da incassare, rinnovi, consegne) con azioni in un clic.
+- **Pipeline** – board a colonne con drag & drop oppure vista lista; dal dettaglio si cambia fase con un clic e "Segna come vinta" crea il contratto.
+- **Aziende** – clienti, prospect ed ex partner con scheda a schede (panoramica, contatti, opportunità, contratti).
 - **Contatti** – rubrica con peso decisionale.
-- **Contratti** – stato automatico (attivo / in scadenza / scaduto / futuro), cash + merce, piano rate con incassi, deliverables, stato rinnovo e creazione opportunità di rinnovo.
-- **Inventario asset** – rate card con venduto / opzionato / disponibile e allarme sovra-allocazione.
-- **Attività** – agenda del team (in ritardo, oggi, prossime, completate).
-- **Analisi CRM** – sintesi della ricerca di mercato (vedi `RICERCA.md`).
-- **Dati** – target, esporta/importa JSON, ripristino demo.
+- **Contratti** – stato automatico, denaro + cambio merce, pagamenti e consegne da spuntare, avvio rinnovo.
+- **Spazi** – listino con venduto / in trattativa / libero.
+- **Attività** – inserimento rapido in una riga e lista per scadenza.
+- **Impostazioni** – nome e colore del club, utente, obiettivo, backup e ripristino.
+- Ricerca rapida ovunque con ⌘K / Ctrl+K o "/".
+
+La ricerca di mercato sui CRM è in `RICERCA.md`.
 
 Nomi di club, aziende e persone sono di fantasia.
